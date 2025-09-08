@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Electroverse</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    .navbar-brand:hover {
+      color: aqua;
+    }
+    .nav-link{
+      
+      font-weight: bolder;
+      font-size: larger;
+    }
+    .card img:hover {
+      transform: scale(1.05);
+      transition: 0.3s ease-in-out;
+    }
+    .rating-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background-color: rgba(255, 193, 7, 0.9);
+      color: black;
+      padding: 5px 10px;
+      border-radius: 20px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+ <nav class="navbar navbar-expand-lg navbar-dark bg-dark px-3">
+    <a class="navbar-brand" href="/userhome/{{username}}"><h3><strong>ElectroVerse</strong></h3></a>
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#electroNavbar"
+      aria-controls="electroNavbar"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+  
+    <div class="collapse navbar-collapse" id="electroNavbar">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" href="/userhome/{{username}}">Home</a>
+        </li>
+  
+        <li class="nav-item">
+          <a class="nav-link" href="/user_latest_releases/{{username}}">Latest Releases</a>
+        </li>
+  
+        <li class="nav-item">
+          <a class="nav-link" href="/user_accessories/{{username}}">Accessories</a>
+        </li>
+  
+        <li class="nav-item">
+          <a class="nav-link" href="/user_offers/{{username}}">Offers</a>
+        </li>
+  
+        <!-- Dropdown for Categories -->
+        <li class="nav-item dropdown">
+          <a
+            class="nav-link dropdown-toggle"
+            href="#"
+            id="categoriesDropdown"
+            role="button"
+            data-bs-toggle="dropdown"
+            aria-expanded="false"
+          >
+            Categories
+          </a>
+          <ul class="dropdown-menu" aria-labelledby="categoriesDropdown">
+            <li><a class="dropdown-item" href="/user_accessories/{{username}}#laptops">Gaming Laptops</a></li>
+            <li><a class="dropdown-item" href="/user_accessories/{{username}}#laptops">Business Laptops</a></li>
+            <li><a class="dropdown-item" href="/user_accessories/{{username}}#mouse">Mouse</a></li>
+            <li><a class="dropdown-item" href="/user_accessories/{{username}}#keyboards">Keyboards</a></li>
+            <li><a class="dropdown-item" href="/user_accessories/{{username}}#headsets">Headphones</a></li>
+          </ul>
+        </li>
+  
+        <li class="nav-item">
+          <a class="nav-link" href="/user_contact/{{username}}">Contact</a>
+        </li>
+  
+      </ul>
+  
+      <form class="d-flex me-3" role="search">
+        <input
+          class="form-control me-2"
+          type="search"
+          placeholder="Search Laptops, Accessories"
+          aria-label="Search"
+        />
+        <button class="btn btn-outline-light" type="submit">Search</button>
+      </form>
+  
+      <div>
+        <a id="auth" class="btn btn-danger me-2" href="/">Logout</a>
+        <a class="btn btn-outline-light" href="/fetchItemsToCart/{{username}}"><i class="fas fa-shopping-cart"></i></a>
+        <a class="btn btn-outline-light" href="/profilefetch/{{username}}"><i class="fas fa-user"></i></a>
+
+      </div>
+    </div>
+  </nav>
+<!-- Latest Releases Section -->
+<section class="py-5 bg-dark text-light">
+  <div class="container">
+    <h2 class="text-center mb-5">Latest Electronics Releases</h2>
+    <div class="row g-4">
+
+      <!-- Product Card -->
+      <div class="col-md-4 col-lg-3">
+        <div class="card bg-secondary h-100 border-0 position-relative">
+          <span class="rating-badge">⭐ 4.5</span>
+          <img src="https://th.bing.com/th/id/OIP.mLZf7vqyWJOwqsIgmPajDgHaHa?w=167&h=180&c=7&r=0&o=5&dpr=1.3&pid=1.7" class="card-img-top" alt="Samsung Galaxy S24">
+          <div class="card-body text-center">
+            <h5 class="card-title">Samsung Galaxy S24</h5>
+            <p class="card-text">₹ 22000</p>
+            <button class="btn btn-light btn-sm me-2"><i class="bi bi-cart-plus"></i> Add to Cart</button>
+            <button onclick="pay('{{username}}','Samsung Galaxy S24',1221,22000)" class="btn btn-warning btn-sm">Buy Now</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product Card -->
+      <div class="col-md-4 col-lg-3">
+        <div class="card bg-secondary h-100 border-0 position-relative">
+          <span class="rating-badge">⭐ 4.8</span>
+          <img src="https://www.bing.com/th/id/OGC.3a963f47c73047dc568138e7babb5817?pid=1.7&rurl=https%3a%2f%2fmeest.shopping%2fuploads%2felFinder%2fwbf6%2fimages%2fms_gif_1.gif&ehk=zKOuEVe6FQuWsYP30KS5SvaftT8gS4ORz%2bDfS7VLW0Y%3d" class="card-img-top" alt="iPhone 15 Pro">
+          <div class="card-body text-center">
+            <h5 class="card-title">iPhone 15 Pro</h5>
+            <p class="card-text">₹68,999</p>
+            <button class="btn btn-light btn-sm me-2"><i class="bi bi-cart-plus"></i> Add to Cart</button>
+            <button onclick="pay('{{username}}','iPhone 15 Pro',1222,68999)" class="btn btn-warning btn-sm">Buy Now</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product Card -->
+      <div class="col-md-4 col-lg-3">
+        <div class="card bg-secondary h-100 border-0 position-relative">
+          <span class="rating-badge">⭐ 4.7</span>
+          <img src="https://th.bing.com/th/id/OIP.juToxBvYNRGTdB-e-KGEIAHaHa?w=162&h=180&c=7&r=0&o=5&dpr=1.3&pid=1.7" class="card-img-top" alt="Sony WH-1000XM5 Headphones">
+          <div class="card-body text-center">
+            <h5 class="card-title">Xiaomi 15 (Black, 12GB/512GB) </h5>
+            <p class="card-text"> ₹64,998</p>
+            <button class="btn btn-light btn-sm me-2"><i class="bi bi-cart-plus"></i> Add to Cart</button>
+            <button onclick="pay('{{username}}','Xiaomi 15 (Black, 12GB/512GB)',1223,64998)" class="btn btn-warning btn-sm">Buy Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 col-lg-3">
+        <div class="card bg-secondary h-100 border-0 position-relative">
+          <span class="rating-badge">⭐ 4.3</span>
+          <img src="https://m.media-amazon.com/images/I/31ztpzzaDSL.AC_SX250.jpg" class="card-img-top" alt="Sony WH-1000XM5 Headphones">
+          <div class="card-body text-center">
+            <h5 class="card-title">boAt Rockerz 450 </h5>
+            <p class="card-text">₹1200</p>
+            <button class="btn btn-light btn-sm me-2"><i class="bi bi-cart-plus"></i> Add to Cart</button>
+            <button onclick="pay('{{username}}','boAt Rockerz 450',1224,1200)" class="btn btn-warning btn-sm">Buy Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 col-lg-3">
+        <div class="card bg-secondary h-100 border-0 position-relative">
+          <span class="rating-badge">⭐ 4.2</span>
+          <img src="https://th.bing.com/th/id/OIP.RhQJP0a4FE8DAfCzl3ZL2gHaHa?w=164&h=180&c=7&r=0&o=5&dpr=1.3&pid=1.7" height = 300px  class="card-img-top" alt="Sony WH-1000XM5 Headphones">
+          <div class="card-body text-center">
+            <h5 class="card-title">One Plus 13</h5>
+            <p class="card-text">₹21000</p>
+            <button class="btn btn-light btn-sm me-2"><i class="bi bi-cart-plus"></i> Add to Cart</button>
+            <button onclick="pay('{{username}}','One Plus 13',1225,21000)" class="btn btn-warning btn-sm">Buy Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 col-lg-3">
+        <div class="card bg-secondary h-100 border-0 position-relative">
+          <span class="rating-badge">⭐ 4.6</span>
+          <img src="https://m-cdn.phonearena.com/images/phones/84563-940/OnePlus-Nord-4.jpg?w=1" height = 300px class="card-img-top" alt="Sony WH-1000XM5 Headphones">
+          <div class="card-body text-center">
+            <h5 class="card-title">One Plus Nord 4</h5>
+            <p class="card-text">₹19000</p>
+            <button class="btn btn-light btn-sm me-2"><i class="bi bi-cart-plus"></i> Add to Cart</button>
+            <button onclick="pay('{{username}}','One Plus Nord 4',1226,19000)" class="btn btn-warning btn-sm">Buy Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 col-lg-3">
+        <div class="card bg-secondary h-100 border-0 position-relative">
+          <span class="rating-badge">⭐ 4.0</span>
+          <img src="https://th.bing.com/th/id/OIP.V6dXWFJBAVQZrW6SjvhJegHaHa?w=194&h=194&c=7&r=0&o=5&dpr=1.3&pid=1.7" class="card-img-top" alt="Sony WH-1000XM5 Headphones">
+          <div class="card-body text-center">
+            <h5 class="card-title">One Plus 11r</h5>
+            <p class="card-text">₹21000</p>
+            <button class="btn btn-light btn-sm me-2"><i class="bi bi-cart-plus"></i> Add to Cart</button>
+            <button onclick="pay('{{username}}','One Plus 11r',1227,21000)" class="btn btn-warning btn-sm">Buy Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 col-lg-3">
+        <div class="card bg-secondary h-100 border-0 position-relative">
+          <span class="rating-badge">⭐ 4.7</span>
+          <img src="https://th.bing.com/th/id/OIP.KDisjA4oah8u1kzsIveXnQHaHa?w=196&h=196&c=7&r=0&o=5&dpr=1.3&pid=1.7" class="card-img-top" alt="Sony WH-1000XM5 Headphones">
+          <div class="card-body text-center">
+            <h5 class="card-title">Redmi Note 13 Pro</h5>
+            <p class="card-text">₹15000</p>
+            <button class="btn btn-light btn-sm me-2"><i class="bi bi-cart-plus"></i> Add to Cart</button>
+            <button onclick="pay('{{username}}','Redmi Note 13 Pro',1228,15000)" class="btn btn-warning btn-sm">Buy Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 col-lg-3">
+        <div class="card bg-secondary h-100 border-0 position-relative">
+          <span class="rating-badge">⭐ 4.1</span>
+          <img src="https://tse4.mm.bing.net/th/id/OIP.mfhN7ZJir9lLyLH7iPkQeAHaHa?pid=ImgDet&w=184&h=184&c=7&dpr=1.3" class="card-img-top" alt="Sony WH-1000XM5 Headphones">
+          <div class="card-body text-center">
+            <h5 class="card-title">Redmi 9T</h5>
+            <p class="card-text">₹12000</p>
+            <button class="btn btn-light btn-sm me-2"><i class="bi bi-cart-plus"></i> Add to Cart</button>
+            <button onclick="pay('{{username}}','Redmi 9T',1229,12000)" class="btn btn-warning btn-sm">Buy Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 col-lg-3">
+        <div class="card bg-secondary h-100 border-0 position-relative">
+          <span class="rating-badge">⭐ 4.7</span>
+          <img src="https://i.pcmag.com/imagery/reviews/063U0wdojZxxDzYhU9PqPtx-2.jpg" height = 300px class="card-img-top" alt="Sony WH-1000XM5 Headphones">
+          <div class="card-body text-center">
+            <h5 class="card-title">HP Pavilion i5</h5>
+            <p class="card-text">₹75000</p>
+            <button class="btn btn-light btn-sm me-2"><i class="bi bi-cart-plus"></i> Add to Cart</button>
+            <button onclick="pay('{{username}}','Hp Pavilion i5',211,70000)" class="btn btn-warning btn-sm">Buy Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 col-lg-3">
+        <div class="card bg-secondary h-100 border-0 position-relative">
+          <span class="rating-badge">⭐ 4.7</span>
+          <img src="https://th.bing.com/th/id/OIP.pDyAsdx9haCbLC46K4-lBgHaEt?w=283&h=180&c=7&r=0&o=5&dpr=1.3&pid=1.7" height="300px" class="card-img-top" alt="Sony WH-1000XM5 Headphones">
+          <div class="card-body text-center">
+            <h5 class="card-title">Acer Nitro 5 | i7</h5>
+            <p class="card-text">₹75000</p>
+            <button class="btn btn-light btn-sm me-2"><i class="bi bi-cart-plus"></i> Add to Cart</button>
+            <button onclick="pay('{{username}}','Acer Nitro 5 | i7',212,75000)" class="btn btn-warning btn-sm">Buy Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 col-lg-3">
+        <div class="card bg-secondary h-100 border-0 position-relative">
+          <span class="rating-badge">⭐ 4.7</span>
+          <img src="https://th.bing.com/th/id/OIP.-RahPPuPGGhSqmNNbUPMxgHaHa?w=187&h=187&c=7&r=0&o=5&dpr=1.3&pid=1.7" class="card-img-top" alt="Sony WH-1000XM5 Headphones">
+          <div class="card-body text-center">
+            <h5 class="card-title">iPhone 16 Pro Max</h5>
+            <p class="card-text">₹98000</p>
+            <button class="btn btn-light btn-sm me-2"><i class="bi bi-cart-plus"></i> Add to Cart</button>
+            <button onclick="pay('{{username}}','iPhone 16 Pro Max',213,98000)" class="btn btn-warning btn-sm">Buy Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 col-lg-3">
+        <div class="card bg-secondary h-100 border-0 position-relative">
+          <span class="rating-badge">⭐ 4.0</span>
+          <img src="https://rewardmobile.co.uk/wp-content/uploads/2024/08/G-Pixel-9-Pro.png" class="card-img-top" alt="Sony WH-1000XM5 Headphones">
+          <div class="card-body text-center">
+            <h5 class="card-title">Google Pixel 9 Pro</h5>
+            <p class="card-text">₹15000</p>
+            <button class="btn btn-light btn-sm me-2"><i class="bi bi-cart-plus"></i> Add to Cart</button>
+            <button onclick="pay('{{username}}','Google Pixel 9 Pro',214,15000)" class="btn btn-warning btn-sm">Buy Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 col-lg-3">
+        <div class="card bg-secondary h-100 border-0 position-relative">
+          <span class="rating-badge">⭐ 3.7</span>
+          <img src="https://www.notebookcheck.org/fileadmin/Notebooks/News/_nc4/Pixel_9a_Peony.jpg" height="300px" class="card-img-top" alt="Sony WH-1000XM5 Headphones">
+          <div class="card-body text-center">
+            <h5 class="card-title">Google Pixel 9a</h5>
+            <p class="card-text">₹15000</p>
+            <button class="btn btn-light btn-sm me-2"><i class="bi bi-cart-plus"></i> Add to Cart</button>
+            <button onclick="pay('{{username}}','Google Pixel 9a',215,7000)" class="btn btn-warning btn-sm">Buy Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 col-lg-3">
+        <div class="card bg-secondary h-100 border-0 position-relative">
+          <span class="rating-badge">⭐ 4.7</span>
+          <img src="https://d2u1z1lopyfwlx.cloudfront.net/thumbnails/e1a75024-eafa-5c5f-814d-3b7143e8f790/f47ab36e-fb8f-5a32-a7d2-89b3d60c4633.jpg" class="card-img-top" alt="Sony WH-1000XM5 Headphones">
+          <div class="card-body text-center">
+            <h5 class="card-title">HyperX Cloud III</h5>
+            <p class="card-text">₹17000</p>
+            <button class="btn btn-light btn-sm me-2"><i class="bi bi-cart-plus"></i> Add to Cart</button>
+            <button onclick="pay('{{username}}','HyperX Cloud III',216,17000)" class="btn btn-warning btn-sm">Buy Now</button>
+          </div>
+        </div>
+      </div>
+
+
+      <div class="col-md-4 col-lg-3">
+        <div class="card bg-secondary h-100 border-0 position-relative">
+          <span class="rating-badge">⭐ 4.7</span>
+          <img src="https://sm.ign.com/ign_ap/gallery/s/steelserie/steelseries-arctis-nova-pro-wireless-images_sz1g.jpg" height="300px" class="card-img-top" alt="Sony WH-1000XM5 Headphones">
+          <div class="card-body text-center">
+            <h5 class="card-title">SteelSeries Arctis Nova Pro Wireless</h5>
+            <p class="card-text">₹15000</p>
+            <button class="btn btn-light btn-sm 'Hme-2"><i class="bi bi-cart-plus"></i> Add to Cart</button>
+            <button onclick="pay('{{username}}','SteelSeries Arctis Nova Pro Wireless',217,15000)" class="btn btn-warning btn-sm">Buy Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 col-lg-3">
+        <div class="card bg-secondary h-100 border-0 position-relative">
+          <span class="rating-badge">⭐ 4.5</span>
+          <img src="https://www.audiosaurus.co.za/cdn/shop/products/ADSRS_Audeze-Maxwell-PSimg13.jpg?v=1670584611" class="card-img-top" alt="Sony WH-1000XM5 Headphones">
+          <div class="card-body text-center">
+            <h5 class="card-title">Audeze Maxwell</h5>
+            <p class="card-text">₹7000</p>
+            <button class="btn btn-light btn-sm me-2"><i class="bi bi-cart-plus"></i> Add to Cart</button>
+            <button onclick="pay('{{username}}','Audeze Maxwell',218,7000)" class="btn btn-warning btn-sm">Buy Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 col-lg-3">
+        <div class="card bg-secondary h-100 border-0 position-relative">
+          <span class="rating-badge">⭐ 4.4</span>
+          <img src="https://cdn.shopify.com/s/files/1/0852/0781/0340/files/preview_images/1-AtlasAir-BLK.png?v=1713243306" height="300px" width="auto" class="card-img-top" alt="Sony WH-1000XM5 Headphones">
+          <div class="card-body text-center">
+            <h5 class="card-title">Turtle Beach Atlas Air
+            </h5>
+            <p class="card-text">₹1500</p>
+            <button class="btn btn-light btn-sm me-2"><i class="bi bi-cart-plus"></i> Add to Cart</button>
+            <button onclick="pay('{{username}}','Turtle Beach Atlas Air',219,1500)" class="btn btn-warning btn-sm">Buy Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 col-lg-3">
+        <div class="card bg-secondary h-100 border-0 position-relative">
+          <span class="rating-badge">⭐ 4.6</span>
+          <img src="https://www.maxgaming.com/bilder/artiklar/zoom/31720_1.jpg?m=1727695519" class="card-img-top" alt="Sony WH-1000XM5 Headphones">
+          <div class="card-body text-center">
+            <h5 class="card-title">Razer Kraken V4 Pro
+            </h5>
+            <p class="card-text">₹15000</p>
+            <button class="btn btn-light btn-sm me-2"><i class="bi bi-cart-plus"></i> Add to Cart</button>
+            <button onclick="pay('{{username}}','Razer Kraken V4 Pro',220,15000)" class="btn btn-warning btn-sm">Buy Now</button>
+          </div>
+        </div>
+      </div>
+
+
+      <div class="col-md-4 col-lg-3">
+        <div class="card bg-secondary h-100 border-0 position-relative">
+          <span class="rating-badge">⭐ 4.7</span>
+          <img src="https://resource.logitechg.com/w_1206,c_limit,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/gaming/en/products/g435/g435-gaming-headset-feature-2-white.png?v=1" class="card-img-top" alt="Sony WH-1000XM5 Headphones">
+          <div class="card-body text-center">
+            <h5 class="card-title">Logitech G435
+            </h5>
+            <p class="card-text">₹1000</p>
+            <button class="btn btn-light btn-sm me-2"><i class="bi bi-cart-plus"></i> Add to Cart</button>
+            <button onclick="pay('{{username}}','Logitech G435',221,1000)" class="btn btn-warning btn-sm">Buy Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 col-lg-3">
+        <div class="card bg-secondary h-100 border-0 position-relative">
+          <span class="rating-badge">⭐ 4.7</span>
+          <img src="https://cdn.mos.cms.futurecdn.net/Ca4J3eFHG5bHHiAGHCsWgA-1200-80.jpg.webp" class="card-img-top" alt="Sony WH-1000XM5 Headphones">
+          <div class="card-body text-center">
+            <h5 class="card-title">Lenovo Legion Pro 7i Gen 9</h5>
+            <p class="card-text">₹120000</p>
+            <button class="btn btn-light btn-sm me-2"><i class="bi bi-cart-plus"></i> Add to Cart</button>
+            <button onclick="pay('{{username}}','Lenovo Legion Pro 7i Gen 9',221,120000)" class="btn btn-warning btn-sm">Buy Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 col-lg-3">
+        <div class="card bg-secondary h-100 border-0 position-relative">
+          <span class="rating-badge">⭐ 4.7</span>
+          <img src="https://cdn.mos.cms.futurecdn.net/5FfwH9viBDxe9y8JVmeSuZ-1200-80.jpg.webp" class="card-img-top" alt="Sony WH-1000XM5 Headphones">
+          <div class="card-body text-center">
+            <h5 class="card-title"> Asus TUF A15</h5>
+            <p class="card-text">₹120000</p>
+            <button class="btn btn-light btn-sm me-2"><i class="bi bi-cart-plus"></i> Add to Cart</button>
+            <button onclick="pay('{{username}}','Asus TUF A15',222,120000)" class="btn btn-warning btn-sm">Buy Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 col-lg-3">
+        <div class="card bg-secondary h-100 border-0 position-relative">
+          <span class="rating-badge">⭐ 5.0</span>
+          <img src="https://cdn.mos.cms.futurecdn.net/hwaR62LaLXdTmGmqwkrAUc-1200-80.jpg.webp" class="card-img-top" alt="Sony WH-1000XM5 Headphones">
+          <div class="card-body text-center">
+            <h5 class="card-title">Asus ROG Zephyrus G14</h5>
+            <p class="card-text">₹150000</p>
+            <button class="btn btn-light btn-sm me-2"><i class="bi bi-cart-plus"></i> Add to Cart</button>
+            <button onclick="pay('{{username}}','Asus ROG Zephyrus G14',223,150000)" class="btn btn-warning btn-sm">Buy Now</button>
+          </div>
+        </div>
+      </div>
+
+
+      <div class="col-md-4 col-lg-3">
+        <div class="card bg-secondary h-100 border-0 position-relative">
+          <span class="rating-badge">⭐ 4.0</span>
+          <img src="https://cdn.mos.cms.futurecdn.net/n79XMLu8NkCzCspsoWgLVB-1200-80.jpg.webp" class="card-img-top" alt="Sony WH-1000XM5 Headphones">
+          <div class="card-body text-center">
+            <h5 class="card-title">Razer Blade 16 (2025)</h5>
+            <p class="card-text">₹150000</p>
+            <button class="btn btn-light btn-sm me-2"><i class="bi bi-cart-plus"></i> Add to Cart</button>
+            <button onclick="pay('{{username}}','Razer Blade 16 (2025)',224,150000)" class="btn btn-warning btn-sm">Buy Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 col-lg-3">
+        <div class="card bg-secondary h-100 border-0 position-relative">
+          <span class="rating-badge">⭐ 4.7</span>
+          <img src="https://cdn.mos.cms.futurecdn.net/BU5PE3hmLwHRFnDyoMJb93-1200-80.jpeg.webp" class="card-img-top" alt="Sony WH-1000XM5 Headphones">
+          <div class="card-body text-center">
+            <h5 class="card-title"> Alienware M18</h5>
+            <p class="card-text">₹150000</p>
+            <button class="btn btn-light btn-sm me-2"><i class="bi bi-cart-plus"></i> Add to Cart</button>
+            <button onclick="pay('{{username}}','Alienware M18',225,150000)" class="btn btn-warning btn-sm">Buy Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 col-lg-3">
+        <div class="card bg-secondary h-100 border-0 position-relative">
+          <span class="rating-badge">⭐ 4.5</span>
+          <img src="https://cdn.mos.cms.futurecdn.net/mpNGWNbmM5Y5pL4oqQ6QR6-1200-80.jpg.webp" class="card-img-top" alt="Sony WH-1000XM5 Headphones">
+          <div class="card-body text-center">
+            <h5 class="card-title">Asus ROG Strix Scar 18</h5>
+            <p class="card-text">₹270000</p>
+            <button class="btn btn-light btn-sm me-2"><i class="bi bi-cart-plus"></i> Add to Cart</button>
+            <button onclick="pay('{{username}}','Asus ROG Strix Scar 18',226,270000)" class="btn btn-warning btn-sm">Buy Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 col-lg-3">
+        <div class="card bg-secondary h-100 border-0 position-relative">
+          <span class="rating-badge">⭐ 4.7</span>
+          <img src="https://b2c-contenthub.com/wp-content/uploads/2024/09/Acer-nitro-v-16-5.jpg?quality=50&strip=all" height="300px" class="card-img-top" alt="Sony WH-1000XM5 Headphones">
+          <div class="card-body text-center">
+            <h5 class="card-title">Acer Nitro V 16</h5>
+            <p class="card-text">₹85000</p>
+            <button class="btn btn-light btn-sm me-2"><i class="bi bi-cart-plus"></i> Add to Cart</button>
+            <button onclick="pay('{{username}}','Acer Nitro V 16',227,85000)" class="btn btn-warning btn-sm">Buy Now</button>
+          </div>
+        </div>
+      </div>
+
+
+
+      <div class="col-md-4 col-lg-3">
+        <div class="card bg-secondary h-100 border-0 position-relative">
+          <span class="rating-badge">⭐ 4.7</span>
+          <img src="https://b2c-contenthub.com/wp-content/uploads/2024/03/HP-Omen-Transcend-14-front.jpg?quality=50&strip=all" class="card-img-top" alt="Sony WH-1000XM5 Headphones">
+          <div class="card-body text-center">
+            <h5 class="card-title">HP Omen Transcend 14</h5>
+            <p class="card-text">₹150000</p>
+            <button class="btn btn-light btn-sm me-2"><i class="bi bi-cart-plus"></i> Add to Cart</button>
+            <button onclick="pay('{{username}}','HP Omen Transcend 14',228,150000)" class="btn btn-warning btn-sm">Buy Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 col-lg-3">
+        <div class="card bg-secondary h-100 border-0 position-relative">
+          <span class="rating-badge">⭐ 4.7</span>
+          <img src="https://b2c-contenthub.com/wp-content/uploads/2024/04/asus-chromebook-516-ge-2-1.jpg?quality=50&strip=all" class="card-img-top" alt="Sony WH-1000XM5 Headphones">
+          <div class="card-body text-center">
+            <h5 class="card-title">Acer Chromebook 516 GE</h5>
+            <p class="card-text">₹100000</p>
+            <button class="btn btn-light btn-sm me-2"><i class="bi bi-cart-plus"></i> Add to Cart</button>
+            <button onclick="pay('{{username}}','Acer Chromebook 516 GE',308,100000)" class="btn btn-warning btn-sm">Buy Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 col-lg-3">
+        <div class="card bg-secondary h-100 border-0 position-relative">
+          <span class="rating-badge">⭐ 4.7</span>
+          <img src="https://www.cnet.com/a/img/resize/ca1ac07942af74ee0efd646b0107014806549e46/hub/2025/03/10/44b70d74-2f1d-4a14-95a6-45995a1e9770/m4-macbook-air-13-12.jpg?auto=webp&width=327" class="card-img-top" alt="Sony WH-1000XM5 Headphones">
+          <div class="card-body text-center">
+            <h5 class="card-title">M4 MacBook Air (13-Inch, 2025) </h5>
+            <p class="card-text">₹170000</p>
+            <button class="btn btn-light btn-sm me-2"><i class="bi bi-cart-plus"></i> Add to Cart</button>
+            <button onclick="pay('{{username}}','M4 MacBook Air (13-Inch, 2025)',230,170000)" class="btn btn-warning btn-sm">Buy Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 col-lg-3">
+        <div class="card bg-secondary h-100 border-0 position-relative">
+          <span class="rating-badge">⭐ 4.7</span>
+          <img src="https://www.cnet.com/a/img/resize/f5dcc1168cb9a0433b033ca68a185835242cb916/hub/2025/03/04/38987c39-e334-44e8-a6e0-a03d9356c24e/asus-zenbook-a14-overview.jpg?auto=webp&width=327" class="card-img-top" alt="Sony WH-1000XM5 Headphones">
+          <div class="card-body text-center">
+            <h5 class="card-title">Asus Zenbook A14 </h5>
+            <p class="card-text">₹85000</p>
+            <button class="btn btn-light btn-sm me-2"><i class="bi bi-cart-plus"></i> Add to Cart</button>
+            <button onclick="pay('{{username}}','Asus Zenbook A14',231,85000)" class="btn btn-warning btn-sm">Buy Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 col-lg-3">
+        <div class="card bg-secondary h-100 border-0 position-relative">
+          <span class="rating-badge">⭐ 4.7</span>
+          <img src="https://www.cnet.com/a/img/resize/d2103e378bf366eed9230c7b45a7ff71a068ad86/hub/2025/04/04/b8617b13-484b-4a5a-b972-3016144097f1/acer-aspire-14-ai.jpg?auto=webp&width=327" class="card-img-top" alt="Sony WH-1000XM5 Headphones">
+          <div class="card-body text-center">
+            <h5 class="card-title">Acer Aspire 14 AI </h5>
+            <p class="card-text">₹95000</p>
+            <button class="btn btn-light btn-sm me-2"><i class="bi bi-cart-plus"></i> Add to Cart</button>
+            <button onclick="pay('{{username}}','Acer Aspire 14 AI',232,95000)" class="btn btn-warning btn-sm">Buy Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 col-lg-3">
+        <div class="card bg-secondary h-100 border-0 position-relative">
+          <span class="rating-badge">⭐ 4.4</span>
+          <img src="https://m.media-amazon.com/images/I/81BGKLI+cWL._AC_UY327_FMwebp_QL65_.jpg" class="card-img-top" alt="Sony WH-1000XM5 Headphones">
+          <div class="card-body text-center">
+            <h5 class="card-title">Redmi A4 5G</h5>
+            <p class="card-text">₹15000</p>
+            <button class="btn btn-light btn-sm me-2"><i class="bi bi-cart-plus"></i> Add to Cart</button>
+            <button onclick="pay('{{username}}','Redmi A4 5G',233,15000)" class="btn btn-warning btn-sm">Buy Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 col-lg-3">
+        <div class="card bg-secondary h-100 border-0 position-relative">
+          <span class="rating-badge">⭐ 4.7</span>
+          <img src="https://th.bing.com/th/id/OPAC.YBiAkROqJg5GTw474C474?w=592&h=550&o=5&dpr=1.3&pid=21.1" class="card-img-top" alt="Sony WH-1000XM5 Headphones">
+          <div class="card-body text-center">
+            <h5 class="card-title">Lenovo k11 tab</h5>
+            <p class="card-text">₹15000</p>
+            <button class="btn btn-light btn-sm me-2"><i class="bi bi-cart-plus"></i> Add to Cart</button>
+            <button onclick="pay('{{username}}','Lenovo k11 tab',234,15000)" class="btn btn-warning btn-sm">Buy Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 col-lg-3">
+        <div class="card bg-secondary h-100 border-0 position-relative">
+          <span class="rating-badge">⭐ 4.7</span>
+          <img src="https://th.bing.com/th?id=OPAC.aDJ%2bvli0ECbANw474C474&w=592&h=550&o=5&dpr=1.3&pid=21.1" class="card-img-top" alt="Sony WH-1000XM5 Headphones">
+          <div class="card-body text-center">
+            <h5 class="card-title">Lenovo LOQ 12th </h5>
+            <p class="card-text">₹70000</p>
+            <button class="btn btn-light btn-sm me-2"><i class="bi bi-cart-plus"></i> Add to Cart</button>
+            <button onclick="pay('{{username}}','Lenovo LOQ 12th',236,70000)" class="btn btn-warning btn-sm">Buy Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 col-lg-3">
+        <div class="card bg-secondary h-100 border-0 position-relative">
+          <span class="rating-badge">⭐ 4.7</span>
+          <img src="https://th.bing.com/th?id=OPAC.r%2bAFeShOL%2fUN2Q474C474&w=592&h=550&o=5&dpr=1.3&pid=21.1" class="card-img-top" alt="Sony WH-1000XM5 Headphones">
+          <div class="card-body text-center">
+            <h5 class="card-title">Lenovo Ideapad Slim 5 14IMH9</h5>
+            <p class="card-text">₹15000</p>
+            <button class="btn btn-light btn-sm me-2"><i class="bi bi-cart-plus"></i> Add to Cart</button>
+            <button onclick="pay('{{username}}','Lenovo Ideapad Slim 5 14IMH9',237,15000)" class="btn btn-warning btn-sm">Buy Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 col-lg-3">
+        <div class="card bg-secondary h-100 border-0 position-relative">
+          <span class="rating-badge">⭐ 4.7</span>
+          <img src="https://th.bing.com/th?id=OPAC.Kfz%2bCGLyVRu80A474C474&w=592&h=550&o=5&dpr=1.3&pid=21.1" class="card-img-top" alt="Sony WH-1000XM5 Headphones">
+          <div class="card-body text-center">
+            <h5 class="card-title">Lenovo Tab M11</h5>
+            <p class="card-text">₹15000</p>
+            <button class="btn btn-light btn-sm me-2"><i class="bi bi-cart-plus"></i> Add to Cart</button>
+            <button onclick="pay('{{username}}','Lenovo Tab M11',236,27000)" class="btn btn-warning btn-sm">Buy Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 col-lg-3">
+        <div class="card bg-secondary h-100 border-0 position-relative">
+          <span class="rating-badge">⭐ 4.7</span>
+          <img src="https://th.bing.com/th?id=OPAC.lHKF%2b3ttZFpU1A474C474&w=592&h=550&o=5&dpr=1.3&pid=21.1" class="card-img-top" alt="Sony WH-1000XM5 Headphones">
+          <div class="card-body text-center">
+            <h5 class="card-title">Lenovo Tab M10 FHD</h5>
+            <p class="card-text">₹17000</p>
+            <button class="btn btn-light btn-sm me-2"><i class="bi bi-cart-plus"></i> Add to Cart</button>
+            <button onclick="pay('{{username}}','Lenovo Tab M10 FHD',237,17000)" class="btn btn-warning btn-sm">Buy Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 col-lg-3">
+        <div class="card bg-secondary h-100 border-0 position-relative">
+          <span class="rating-badge">⭐ 4.7</span>
+          <img src="https://th.bing.com/th?id=OPAC.y8vx%2bthZnTtd0A474C474&w=592&h=550&o=5&dpr=1.3&pid=21.1" class="card-img-top" alt="Sony WH-1000XM5 Headphones">
+          <div class="card-body text-center">
+            <h5 class="card-title">Samsung Galaxy Tab S9 Ultra 36.99 cm</h5>
+            <p class="card-text">₹15000</p>
+            <button class="btn btn-light btn-sm me-2"><i class="bi bi-cart-plus"></i> Add to Cart</button>
+            <button onclick="pay('{{username}}','Samsung Galaxy Tab S9 Ultra 36.99 cm',238,15000)" class="btn btn-warning btn-sm">Buy Now</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 col-lg-3">
+        <div class="card bg-secondary h-100 border-0 position-relative">
+          <span class="rating-badge">⭐ 4.7</span>
+          <img src="https://th.bing.com/th?id=OPAC.%2bVMqpErJKTQU8g474C474&w=592&h=550&o=5&dpr=1.3&pid=21.1" class="card-img-top" alt="Sony WH-1000XM5 Headphones">
+          <div class="card-body text-center">
+            <h5 class="card-title">Lenovo Legion 12 GB RAM 256 GB ROM</h5>
+            <p class="card-text">₹150000</p>
+            <button class="btn btn-light btn-sm me-2"><i class="bi bi-cart-plus"></i> Add to Cart</button>
+            <button onclick="pay('{{username}}','Lenovo Legion 12 GB RAM 256 GB ROM',1300,150000)" class="btn btn-warning btn-sm">Buy Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 col-lg-3">
+        <div class="card bg-secondary h-100 border-0 position-relative">
+          <span class="rating-badge">⭐ 4.7</span>
+          <img src="https://th.bing.com/th?id=OPAC.ExAvx%2bhebh%2bC9A474C474&w=592&h=550&o=5&dpr=1.3&pid=21.1" class="card-img-top" alt="Sony WH-1000XM5 Headphones">
+          <div class="card-body text-center">
+            <h5 class="card-title">Lenovo Yoga 7I 2-In-1 Intel, 35.56Cms</h5>
+            <p class="card-text">₹70000</p>
+            <button class="btn btn-light btn-sm me-2"><i class="bi bi-cart-plus"></i> Add to Cart</button>
+            <button onclick="pay('{{username}}','Lenovo Yoga 7I 2-In-1 Intel, 35.56Cms',1301,70000)" class="btn btn-warning btn-sm">Buy Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 col-lg-3">
+        <div class="card bg-secondary h-100 border-0 position-relative">
+          <span class="rating-badge">⭐ 4.7</span>
+          <img src="https://th.bing.com/th/id/OPAC.u9ghe0O9ap2gTg474C474?w=592&h=550&o=5&dpr=1.3&pid=21.1" class="card-img-top" alt="Sony WH-1000XM5 Headphones">
+          <div class="card-body text-center">
+            <h5 class="card-title">Lenovo Thinkpad X9-15 Gen 1-Intel Core Ultra 5</h5>
+            <p class="card-text">₹70000</p>
+            <button class="btn btn-light btn-sm me-2"><i class="bi bi-cart-plus"></i> Add to Cart</button>
+            <button onclick="pay('{{username}}','Lenovo Thinkpad X9-15 Gen 1-Intel Core Ultra 5',1302,70000)" class="btn btn-warning btn-sm">Buy Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 col-lg-3">
+        <div class="card bg-secondary h-100 border-0 position-relative">
+          <span class="rating-badge">⭐ 4.7</span>
+          <img src="https://th.bing.com/th/id/OPAC.ty8Dc17tHMj1hg474C474?w=592&h=550&o=5&dpr=1.3&pid=21.1" class="card-img-top" alt="Sony WH-1000XM5 Headphones">
+          <div class="card-body text-center">
+            <h5 class="card-title">Lenovo Ideapad Flex 5I 12th Gen</h5>
+            <p class="card-text">₹90000</p>
+            <button class="btn btn-light btn-sm me-2"><i class="bi bi-cart-plus"></i> Add to Cart</button>
+            <button onclick="pay('{{username}}','Lenovo Ideapad Flex 5I 12th Gen',1303,90000)" class="btn btn-warning btn-sm">Buy Now</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 col-lg-3">
+        <div class="card bg-secondary h-100 border-0 position-relative">
+          <span class="rating-badge">⭐ 4.7</span>
+          <img src="https://th.bing.com/th?id=OPAC.oAwRtwyGYUd0%2bg474C474&w=592&h=550&o=5&dpr=1.3&pid=21.1" class="card-img-top" alt="Sony WH-1000XM5 Headphones">
+          <div class="card-body text-center">
+            <h5 class="card-title">Lenovo Ideacentre 3I Gen 8, Student Desktop</h5>
+            <p class="card-text">₹9000</p>
+            <button class="btn btn-light btn-sm me-2"><i class="bi bi-cart-plus"></i> Add to Cart</button>
+            <button onclick="pay('{{username}}','Lenovo Ideacentre 3I Gen 8, Student Desktop ',1304,9000)" class="btn btn-warning btn-sm">Buy Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 col-lg-3">
+        <div class="card bg-secondary h-100 border-0 position-relative">
+          <span class="rating-badge">⭐ 4.7</span>
+          <img src="https://p2-ofp.static.pub//fes/cms/2025/02/13/ju6yqon47kpe7xhv4ek2fkrhnq5fbh653489.png" class="card-img-top" alt="Sony WH-1000XM5 Headphones">
+          <div class="card-body text-center">
+            <h5 class="card-title">Lenovo Monitor 14.5 inches</h5>
+            <p class="card-text">₹4000</p>
+            <button class="btn btn-light btn-sm me-2"><i class="bi bi-cart-plus"></i> Add to Cart</button>
+            <button onclick="pay('{{username}}','Lenovo Monitor 14.5 inches',1305,4000)" class="btn btn-warning btn-sm">Buy Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 col-lg-3">
+        <div class="card bg-secondary h-100 border-0 position-relative">
+          <span class="rating-badge">⭐ 4.7</span>
+          <img src="https://th.bing.com/th?id=OPAC.%2b8JiT%2fXKE1zUIQ474C474&w=592&h=550&o=5&dpr=1.3&pid=21.1" class="card-img-top" alt="Sony WH-1000XM5 Headphones">
+          <div class="card-body text-center">
+            <h5 class="card-title">3NH Keyboard Adjustable Gaming Wired Keyboard</h5>
+            <p class="card-text">₹1500</p>
+            <button class="btn btn-light btn-sm me-2"><i class="bi bi-cart-plus"></i> Add to Cart</button>
+            <button onclick="pay('{{username}}','3NH Keyboard Adjustable Gaming Wired Keyboard',1306,1500)" class="btn btn-warning btn-sm">Buy Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 col-lg-3">
+        <div class="card bg-secondary h-100 border-0 position-relative">
+          <span class="rating-badge">⭐ 4.7</span>
+          <img src="https://th.bing.com/th/id/OPAC.Ie9Og7sOOmgUsg474C474?w=592&h=550&o=5&dpr=1.3&pid=21.1" class="card-img-top" alt="Sony WH-1000XM5 Headphones">
+          <div class="card-body text-center">
+            <h5 class="card-title">3Nh Keyboard USB Mechanical Gaming Keyboard</h5>
+            <p class="card-text">₹15000</p>
+            <button class="btn btn-light btn-sm me-2"><i class="bi bi-cart-plus"></i> Add to Cart</button>
+            <button onclick="pay('{{username}}','3Nh Keyboard USB Mechanical Gaming Keyboard',1307,15000)" class="btn btn-warning btn-sm">Buy Now</button>
+          </div>
+        </div>
+      </div>
+      <!-- Product Card -->
+      <div class="col-md-4 col-lg-3">
+        <div class="card bg-secondary h-100 border-0 position-relative">
+          <span class="rating-badge">⭐ 4.6</span>
+          <img src="https://th.bing.com/th/id/OPAC.0gP5JZiNoLdHxg474C474?w=592&h=550&o=5&dpr=1.3&pid=21.1" class="card-img-top" alt="ASUS Zephyrus G14">
+          <div class="card-body text-center">
+            <h5 class="card-title">ADIUM 2.4G Wireless Optical Mouse Vertical Mouse</h5>
+            <p class="card-text">₹3500</p>
+            <button class="btn btn-light btn-sm me-2"><i class="bi bi-cart-plus"></i> Add to Cart</button>
+            <button onclick="pay('{{username}}','ADIUM 2.4G Wireless Optical Mouse Vertical Mouse',1308,3500)" class="btn btn-warning btn-sm">Buy Now</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+  function pay(username,productname, productid, price) {
+    var total = price;
+    var options = {
+      key: "rzp_test_DUJyH40OvVOLit",
+      amount: parseInt(total) * 100,
+      currency: "INR",
+      name: "ElectroVerse",
+      description: "Your one-stop destination for top electronics and laptop accessories. Discover the latest tech at unbeatable prices.",
+      handler: function (response) {
+        alert("Payment Success!");
+
+        // Create form and send to /success1
+        var form = document.createElement("form");
+        form.method = "POST";
+        form.action = "/success1";
+        form.innerHTML = `
+          <input type="hidden" name="username" value="${username}">
+          <input type="hidden" name="productname" value="${productname}">
+          <input type="hidden" name="productid" value="${productid}">
+          <input type="hidden" name="price" value="${price}">
+        `;
+        document.body.appendChild(form);
+        form.submit();
+      },
+      prefill: {
+        contact: "+91 9381554217"
+      },
+      theme: {
+        color: "black"
+      }
+    };
+
+    var rzp = new Razorpay(options);
+    rzp.on("payment.failed", function (response) {
+      alert("Payment Failed!");
+
+      // Create form and send to /failure
+      var form = document.createElement("form");
+      form.method = "POST";
+      form.action = "/failure";
+      form.innerHTML = `
+        <input type="hidden" name="username" value="${username}">
+                  <input type="hidden" name="productname" value="${productname}">
+
+        <input type="hidden" name="productid" value="${productid}">
+        <input type="hidden" name="price" value="${price}">
+      `;
+      document.body.appendChild(form);
+      form.submit();
+    });
+
+    rzp.open();
+  }
+</script>
+
+
+
+
+
+
+
+
+<!-- Footer -->
+<footer class="bg-dark text-light pt-5 pb-3">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-4 mb-3">
+        <h5>About Electroverse</h5>
+        <p>Your trusted store for the latest electronic gadgets, mobiles, and accessories. Shop the top-rated and trending electronics right here.</p>
+      </div>
+      <div class="col-md-4 mb-3">
+        <h5>Quick Links</h5>
+        <ul class="list-unstyled">
+          <li><a href="/" class="text-decoration-none text-light">Home</a></li>
+          <li><a href="/latest_releases" class="text-decoration-none text-light">Latest Releases</a></li>
+          <li><a href="/accessories" class="text-decoration-none text-light">Categories</a></li>
+          <li><a href="/contact" class="text-decoration-none text-light">Contact</a></li>
+        </ul>
+      </div>
+      <div class="col-md-4 mb-3">
+        <h5>Follow Us</h5>
+        <a href="https://x.com/MVENKATAAKHIL" class="text-light me-3"><i class="bi bi-twitter"></i></a>
+        <a href="https://www.instagram.com/sungjinwoo7556/" class="text-light me-3"><i class="bi bi-instagram"></i></a>
+        <a href="https://www.linkedin.com/in/venkata-akhil-muthavarapu-12042424a/" class="text-light me-3"><i class="bi bi-linkedin"></i></a>
+ </div>
+    </div>
+  </div>
+</footer>
+<script>
+   
+        const authButton = document.getElementById('auth');
+
+        if (username) {
+            authButton.textContent = "Logout";
+            authButton.onclick = () => window.location.href = "/";
+        } else {
+            authButton.textContent = "Login";
+            authButton.onclick = () => window.location.href = "/login";
+        }
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

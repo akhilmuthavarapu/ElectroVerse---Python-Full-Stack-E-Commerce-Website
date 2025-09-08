@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sign Up | Anime World</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    .navbar-brand:hover {
+      color: aqua;
+    }
+    body, html {
+      height: 100%;
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      color: #fff;
+      overflow: hidden;
+    }
+    input, select {
+      color: aliceblue;
+      font-size: large;
+      
+    }
+    .video-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      object-fit: cover;
+      z-index: -1;
+    }
+    .overlay {
+      background: rgba(0, 0, 0, 0);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      opacity: 70%;
+      justify-content: center;
+    }
+    .form-container {
+      background: linear-gradient(to right, black, black);
+      padding: 40px;
+      border-radius: 15px;
+      color: whitesmoke;
+      box-shadow: 0 0 30px rgba(255, 255, 255, 0);
+      max-width: 1000px;
+      height: 500px;
+      width: 100%;
+    }
+    .form-control::placeholder {
+      color: rgba(255, 255, 255);
+    }
+    .form-control {
+      background-color: rgba(255, 255, 255, 0.1);
+      border: none;
+      color: white;
+    }
+    .form-control:focus {
+      background-color: rgba(255, 255, 255);
+      outline: none;
+      box-shadow: none;
+    }
+    .btn-gradient {
+      background: linear-gradient(to right, cyan, #3f5efb);
+      border: none;
+      color:aliceblue;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .btn-gradient:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 20px rgba(9, 185, 220, 0.3);
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+ <nav class="navbar navbar-expand-lg navbar-dark bg-dark px-3">
+    <a class="navbar-brand" href="/"><h3><strong>ElectroVerse</strong></h3></a>
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#electroNavbar"
+      aria-controls="electroNavbar"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+  
+    <div class="collapse navbar-collapse" id="electroNavbar">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" href="/">Home</a>
+        </li>
+  
+        <li class="nav-item">
+          <a class="nav-link" href="/latest_releases">Latest Releases</a>
+        </li>
+  
+        <li class="nav-item">
+          <a class="nav-link" href="/accessories">Accessories</a>
+        </li>
+  
+        <li class="nav-item">
+          <a class="nav-link" href="/offers">Offers</a>
+        </li>
+  
+        <!-- Dropdown for Categories -->
+        <li class="nav-item dropdown">
+          <a
+            class="nav-link dropdown-toggle"
+            href="#"
+            id="categoriesDropdown"
+            role="button"
+            data-bs-toggle="dropdown"
+            aria-expanded="false"
+          >
+            Categories
+          </a>
+          <ul class="dropdown-menu" aria-labelledby="categoriesDropdown">
+            <li><a class="dropdown-item" href="/accessories#laptops">Gaming Laptops</a></li>
+            <li><a class="dropdown-item" href="/accessories#laptops">Business Laptops</a></li>
+            <li><a class="dropdown-item" href="/accessories#mouse">Mouse</a></li>
+            <li><a class="dropdown-item" href="/accessories#keyboards">Keyboards</a></li>
+            <li><a class="dropdown-item" href="/accessories#headsets">Headphones</a></li>
+          </ul>
+        </li>
+  
+        <li class="nav-item">
+          <a class="nav-link" href="/contact">Contact</a>
+        </li>
+  
+      </ul>
+  
+      <form class="d-flex me-3" role="search">
+        <input
+          class="form-control me-2"
+          type="search"
+          placeholder="Search Laptops, Accessories"
+          aria-label="Search"
+        />
+        <button class="btn btn-outline-light" type="submit">Search</button>
+      </form>
+  
+      <div>
+        <a class="btn btn-outline-light me-2" href="/login">Login</a>
+        <a class="btn btn-primary" href="/signup">Sign Up</a>       
+      </div>
+    </div>
+  </nav>
+
+  <!-- Video Background -->
+  <video autoplay muted loop class="video-bg">
+    <source src="https://videos.pexels.com/video-files/3129957/3129957-uhd_2560_1440_25fps.mp4" type="video/mp4">
+    Your browser does not support HTML5 video.
+  </video>
+
+  <!-- Sign Up Form -->
+  <div class="overlay">
+    <div class="form-container">
+      <h2 class="text-center mb-4">Sign Up</h2>
+
+
+<form action="/send-otp" method="POST" class="row g-3 mb-4">
+      <div class="col-md-8">
+        <input type="email" class="form-control" placeholder="Enter Email to Receive OTP" name="email" required />
+      </div>
+      <div class="col-md-4 d-grid">
+        <button type="submit" class="btn btn-gradient">Send OTP</button>
+      </div>
+    </form>
+
+
+      <form class="row g-3" action="/signupverify" method="POST" >
+        
+        <div class="col-md-6">
+          <input type="text" class="form-control" placeholder="Username" name="username" required />
+        </div>
+        
+        <div class="col-md-6">
+          <input type="file" class="form-control" name="profile_pic" accept="image/*" required />
+        </div>
+
+        <div class="col-md-6">
+          <input type="text" class="form-control" placeholder="Full Name" name="name" required />
+        </div>
+
+        <div class="col-md-6">
+          <input type="tel" class="form-control" placeholder="Mobile Number" name="mobile" required />
+        </div>
+         <div class="col-md-8">
+        <input type="hidden" class="form-control" placeholder="Enter Email to Receive OTP" name="email"  value="{{email}}"  />
+      </div>
+
+        <div class="col-md-6">
+        <input type="text" class="form-control" placeholder="Enter OTP" name="otp" required />
+      </div>
+
+        <div class="col-md-6">
+          <input type="password" class="form-control" placeholder="Password" name="password" required />
+        </div>
+
+        <div class="col-md-6">
+          <input type="password" class="form-control" placeholder="Confirm Password" name="cpassword" required />
+        </div>
+
+        <div class="col-12 text-center">
+          <button type="submit" class="btn btn-gradient px-5 py-2 text-white">Register</button>
+        </div>
+        <h2 class="text-center mb-4">{{msg}}</h2>
+      </form>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

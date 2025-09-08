@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ElectroVerse</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    .navbar-brand:hover {
+      color: aqua;
+    }
+    #addcart{
+      margin-left: 400px;
+    }
+    #electroNavbar{
+      color:#00ff26;
+      font-weight: bolder;
+      font-size: larger;
+}
+    .carousel-caption {
+      background-color: rgba(0, 0, 0, 0.5);
+      border-radius: 10px;
+    }
+    .carousel-item {
+      height: 800px;
+    }
+    .card-body:hover {
+      box-shadow: 0px 0px 15px 15px wheat;
+
+    }
+    .card img:hover {
+  transform: scale(1.05);
+  transition: 0.3s ease-in-out;
+}
+.anime-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: none;
+  border-radius: 12px;
+  width:400px;
+}
+
+.anime-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.932);
+  width:400px;
+}
+
+.anime-card img {
+  height: 320px;
+  object-fit: cover;
+  border-radius: 12px 12px 0 0;
+}
+
+#addcart 
+{
+  margin-top: 20px;
+  margin-left: 80px;
+}
+#buynow
+
+{
+  margin-top: 20px;
+  margin-left: 100px;
+}
+
+  </style>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+</head>
+<body>
+
+   <nav class="navbar navbar-expand-lg navbar-dark bg-dark px-3">
+    <a class="navbar-brand" href="/userhome/{{username}}"><h3><strong>ElectroVerse</strong></h3></a>
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#electroNavbar"
+      aria-controls="electroNavbar"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+  
+    <div class="collapse navbar-collapse" id="electroNavbar">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" href="/userhome/{{username}}">Home</a>
+        </li>
+  
+        <li class="nav-item">
+          <a class="nav-link" href="/user_latest_releases/{{username}}">Latest Releases</a>
+        </li>
+  
+        <li class="nav-item">
+          <a class="nav-link" href="/user_accessories/{{username}}">Accessories</a>
+        </li>
+  
+        <li class="nav-item">
+          <a class="nav-link" href="/user_offers/{{username}}">Offers</a>
+        </li>
+  
+        <!-- Dropdown for Categories -->
+        <li class="nav-item dropdown">
+          <a
+            class="nav-link dropdown-toggle"
+            href="#"
+            id="categoriesDropdown"
+            role="button"
+            data-bs-toggle="dropdown"
+            aria-expanded="false"
+          >
+            Categories
+          </a>
+          <ul class="dropdown-menu" aria-labelledby="categoriesDropdown">
+            <li><a class="dropdown-item" href="/user_accessories/{{username}}#laptops">Gaming Laptops</a></li>
+            <li><a class="dropdown-item" href="/user_accessories/{{username}}#laptops">Business Laptops</a></li>
+            <li><a class="dropdown-item" href="/user_accessories/{{username}}#mouse">Mouse</a></li>
+            <li><a class="dropdown-item" href="/user_accessories/{{username}}#keyboards">Keyboards</a></li>
+            <li><a class="dropdown-item" href="/user_accessories/{{username}}#headsets">Headphones</a></li>
+          </ul>
+        </li>
+  
+        <li class="nav-item">
+          <a class="nav-link" href="/user_contact/{{username}}">Contact</a>
+        </li>
+  
+      </ul>
+  
+      <form class="d-flex me-3" role="search">
+        <input
+          class="form-control me-2"
+          type="search"
+          placeholder="Search Laptops, Accessories"
+          aria-label="Search"
+        />
+        <button class="btn btn-outline-light" type="submit">Search</button>
+      </form>
+  
+      <div>
+        <a id="auth" class="btn btn-danger me-2" href="/">Logout</a>
+        <a class="btn btn-outline-light" href="/fetchItemsToCart/{{username}}"><i class="fas fa-shopping-cart"></i></a>
+        <a class="btn btn-outline-light" href="/profilefetch/{{username}}"><i class="fas fa-user"></i></a>
+
+      </div>
+    </div>
+  </nav>
+<!-- Carousel -->
+<div id="electroCarousel" class="carousel slide" data-bs-ride="carousel">
+  <div class="carousel-indicators">
+    <button type="button" data-bs-target="#electroCarousel" data-bs-slide-to="0" class="active"></button>
+    <button type="button" data-bs-target="#electroCarousel" data-bs-slide-to="1"></button>
+    <button type="button" data-bs-target="#electroCarousel" data-bs-slide-to="2"></button>
+  </div>
+
+  <div class="carousel-inner">
+    <div class="carousel-item active">
+      <img src="https://media.tenor.com/hhVlpbiKgk4AAAAC/lenovo-lenovo-ideapad.gif" class="d-block w-100" alt="Laptop Banner" />
+      <div class="carousel-caption d-none d-md-block">
+        <h5>Latest Laptops</h5>
+        <p>Power up your productivity with the newest models!</p>
+      </div>
+    </div>
+    <div class="carousel-item">
+      <img src="https://giffiles.alphacoders.com/202/202310.gif" class="d-block w-100" alt="Accessories" />
+      <div class="carousel-caption d-none d-md-block">
+        <h5>Laptop Accessories</h5>
+        <p>Keyboards, Mice, Headsets & more at unbeatable prices!</p>
+      </div>
+    </div>
+    <div class="carousel-item">
+      <img src="https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExazVlMDZ5bGRzOTFycno5aDFiMXRxN2RvNXg5NTIwcjNkaWJsdWMzbSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/eJhltMLJuPSTKwb1f6/giphy.gif" class="d-block w-100" alt="Gaming Laptops" />
+      <div class="carousel-caption d-none d-md-block">
+        <h5>Gaming Laptops</h5>
+        <p>Experience ultimate gaming performance!</p>
+      </div>
+    </div>
+  </div>
+
+  <button class="carousel-control-prev" type="button" data-bs-target="#electroCarousel" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon"></span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#electroCarousel" data-bs-slide="next">
+    <span class="carousel-control-next-icon"></span>
+  </button>
+</div>
+
+<!-- Featured Products -->
+<section class="py-5 bg-black text-light">
+  <div class="container">
+    <h2 class="mb-4 text-center">Featured Products</h2>
+    <div class="row g-4">
+
+      <!-- Product Card 1 -->
+     <div class="col-md-6 col-lg-4">
+      <a href="/user_accessories/{{username}}#laptops" style="text-decoration: none;">
+        <div class="card text-light h-100" style="background: linear-gradient(to right, #ff758c, #ff7eb3);">
+          <div class="card-body">
+            <h5 class="card-title">Dell XPS 13</h5>
+            <p class="card-text">Ultra-portable powerhouse with InfinityEdge display.</p>
+          </div>
+        </div></a>
+      </div>
+
+      <!-- Product Card 2 -->
+      <div class="col-md-6 col-lg-4">
+        <a href="/user_accessories/{{username}}#mouse" style="text-decoration: none;">
+        <div class="card text-light h-100" style="background: linear-gradient(to right, #1e3c72, #2a5298);">
+          <div class="card-body">
+            <h5 class="card-title">Logitech MX Master 3</h5>
+            <p class="card-text">Advanced wireless mouse for creators and coders.</p>
+          </div>
+        </div></a>
+      </div>
+
+      <!-- Product Card 3 -->
+      <div class="col-md-6 col-lg-4">
+        <a href="/user_accessories/{{username}}#laptops" style="text-decoration: none;">
+        <div class="card text-light h-100" style="background: linear-gradient(to right, #00c6ff, #0072ff);">
+          <div class="card-body">
+            <h5 class="card-title">HP Spectre x360</h5>
+            <p class="card-text">Sleek 2-in-1 convertible laptop with stylus support.</p>
+          </div>
+        </div></a>
+      </div>
+
+      <!-- Product Card 4 -->
+      <div class="col-md-6 col-lg-4">
+        <a href="/user_accessories/{{username}}#headsets" style="text-decoration: none;">
+        <div class="card text-light h-100" style="background: linear-gradient(to right, #f953c6, #b91d73);">
+          <div class="card-body">
+            <h5 class="card-title">Gaming Headset Razer Kraken</h5>
+            <p class="card-text">Immersive sound and cool gel-infused ear cushions.</p>
+          </div>
+        </div></a>
+      </div>
+
+      <!-- Product Card 5 -->
+      <div class="col-md-6 col-lg-4">
+        <a href="/user_accessories/{{username}}#laptops" style="text-decoration: none;">
+        <div class="card text-light h-100" style="background: linear-gradient(to right, #fc00ff, #00dbde);">
+          <div class="card-body">
+            <h5 class="card-title">Lenovo Legion 5</h5>
+            <p class="card-text">Gaming laptop with RTX graphics and AMD Ryzen power.</p>
+          </div>
+        </div></a>
+      </div>
+
+      <!-- Product Card 6 -->
+      <div class="col-md-6 col-lg-4"><a href="/user_accessories/{{username}}#laptops" style="text-decoration: none;">
+
+        <div class="card text-light h-100" style="background: linear-gradient(to right, #00b09b, #96c93d);">
+          <div class="card-body">
+            <h5 class="card-title">Seagate 2TB External HDD</h5>
+            <p class="card-text">Portable storage for all your important files and backups.</p>
+          </div>
+        </div></a>
+      </div>
+
+    </div>
+  </div>
+</section>
+<section id ="action" class="py-5" style="background: linear-gradient(to right, #141e30, #243b55); color: white;">
+  <div class="container" >
+    <h2 class="text-center mb-4">🔥 Best Deals on Mobiles & accessories</h2>
+    <div class="scrolling-wrapper d-flex flex-nowrap overflow-auto pb-4">
+      
+      <!-- Card 1 -->
+      <div class="card mx-2 anime-card" style="min-width: 250px;">
+        
+          <img src="https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcTn7aHQT7hPsdD4vCe1UAdtRO8vUeEZ5E2jCxQtCG0DhzLUL9UdWgtWzUuhYxsDp2Hk2WtAqej_cGuZomZFWSR7SaGWwFLJzcfXzhTsP3FqGVKR1Etv0od2" class="card-img-top" alt="Solo Leveling" />
+          <div class="card-body bg-dark text-light">
+            <h5 class="card-title">Spigen Ultra Hybrid Case</h5>
+            <span class="badge bg-warning text-dark">⭐ 4.7     ₹670</span>
+          
+              <form action="/addtocartitems" method="POST">
+                <input type="hidden" name="username"  value="{{username}}">
+                <input type="hidden" name="item" value="Spigen Ultra Hybrid Case">
+                <input type="hidden" name="image" value="https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcTn7aHQT7hPsdD4vCe1UAdtRO8vUeEZ5E2jCxQtCG0DhzLUL9UdWgtWzUuhYxsDp2Hk2WtAqej_cGuZomZFWSR7SaGWwFLJzcfXzhTsP3FqGVKR1Etv0od2">
+                <input type="hidden" name="price" value="670">
+              <button type="submit" class="btn btn-light btn-sm me-2" id ="addcart"><i class="bi bi-cart-plus"></i> Add to Cart</button><br>
+            </form>
+              <button onclick="pay('{{username}}','Spigen Ultra Hybrid Case',1,670)" class="btn btn-warning btn-sm" id="buynow">Buy Now</button>
+          </div>
+      
+      </div>
+
+      <!-- Card 2 -->
+      <div class="card mx-2 anime-card" style="min-width: 250px;">
+       
+          <img src="https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcQxknp3XA5udjfjjM_obtPxZjlCzHCW1ahiNQ1dn3flfn13jN6Ow6s0uQQHzIfSAdXryly-46SRPm2JdH5nP7zRzUqHKNWb2wQUpZY_4S5hVyzujFMMgtX1Iw" class="card-img-top" alt="Attack on Titan" />
+          <div class="card-body bg-dark text-light">
+            <h5 class="card-title">Zapcase Back Cover For Iphone 12</h5>
+            <span class="badge bg-warning text-dark">⭐ 4.2</span>
+            <span class="badge bg-warning text-dark">₹750</span>
+            <form action="/addtocartitems" method="POST">
+                <input type="hidden" name="username"  value="{{username}}">
+                <input type="hidden" name="item" value="Zapcase Back Cover For Iphone 12">
+                <input type="hidden" name="image" value="https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcQxknp3XA5udjfjjM_obtPxZjlCzHCW1ahiNQ1dn3flfn13jN6Ow6s0uQQHzIfSAdXryly-46SRPm2JdH5nP7zRzUqHKNWb2wQUpZY_4S5hVyzujFMMgtX1Iw">
+                <input type="hidden" name="price" value="750">
+              <button type="submit" class="btn btn-light btn-sm me-2" id ="addcart"><i class="bi bi-cart-plus"></i> Add to Cart</button><br>
+            </form>
+            <button onclick="pay('{{username}}','Zapcase Back Cover For Iphone 12',112,750)" name="buynow" class="btn btn-warning btn-sm me-2" id="buynow">Buy Now</button>
+          </div>
+        
+      </div>
+      <div class="card mx-2 anime-card" style="min-width: 250px;">
+       
+          <img src="https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcT__1KZ95t-kl8rZhq38B9sElRbUko_Zi9kqp4KzsbB1ViQLv6R2cwLyMyJm6Me7Jk6cs5Wq0aHWomonszDMmOlfDUECqUV0i_VNbpbrRI" class="card-img-top" alt="Tokyo Revengers" />
+          <div class="card-body bg-dark text-light">
+            <h5 class="card-title"> Celltown Back Cover For Iphone 16 Plus-c36</h5>
+            <span class="badge bg-warning text-dark">⭐ 4.5</span>
+            <span class="badge bg-warning text-dark">₹750</span>
+            <form action="/addtocartitems" method="POST">
+                <input type="hidden" name="username"  value="{{username}}">
+                <input type="hidden" name="item" value="Celltown Back Cover For Iphone 16 Plus-c36">
+                <input type="hidden" name="image" value="https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcT__1KZ95t-kl8rZhq38B9sElRbUko_Zi9kqp4KzsbB1ViQLv6R2cwLyMyJm6Me7Jk6cs5Wq0aHWomonszDMmOlfDUECqUV0i_VNbpbrRI">
+                <input type="hidden" name="price" value="750">
+              <button type="submit" class="btn btn-light btn-sm me-2" id ="addcart"><i class="bi bi-cart-plus"></i> Add to Cart</button><br>
+            </form>            <button onclick="pay('{{username}}','Celltown Back Cover For Iphone 16 Plus-c36',1123,750)" class="btn btn-warning btn-sm" id="buynow">Buy Now</button>
+          </div>
+        
+      </div>
+      <!-- Card 3 -->
+      <div class="card mx-2 anime-card" style="min-width: 250px;">
+       
+          <img src="https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcTekZqOe-tV5ah3pbZAoCUyM9TUxe1-NH3R0vKmzff57Xy3f2tLDA6ied7kI8KhgGBur5TfN_yZifw0mrVklLTr_TOLZhhjRnc42c9o3SOy1XGfulVMFEj8" class="card-img-top" alt="Tokyo Revengers" />
+          <div class="card-body bg-dark text-light">
+            <h5 class="card-title">Redmi Note 11 Pro + 5G</h5>
+            <span class="badge bg-warning text-dark">⭐ 4.8</span>
+            <span class="badge bg-warning text-dark">₹15000</span>
+            <form action="/addtocartitems" method="POST">
+                <input type="hidden" name="username"  value="{{username}}">
+                <input type="hidden" name="item" value="Redmi Note 11 Pro + 5G">
+                <input type="hidden" name="image" value="https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcTekZqOe-tV5ah3pbZAoCUyM9TUxe1-NH3R0vKmzff57Xy3f2tLDA6ied7kI8KhgGBur5TfN_yZifw0mrVklLTr_TOLZhhjRnc42c9o3SOy1XGfulVMFEj8">
+                <input type="hidden" name="price" value="15000">
+              <button type="submit" class="btn btn-light btn-sm me-2" id ="addcart"><i class="bi bi-cart-plus"></i> Add to Cart</button><br>
+            </form>              <button onclick="pay('{{username}}','Redmi Note 11 Pro + 5G',101,15000)" class="btn btn-warning btn-sm" id="buynow">Buy Now</button>
+          </div>
+     
+      </div>
+
+      <!-- Card 4 -->
+      <div class="card mx-2 anime-card" style="min-width: 250px;">
+          <img src="https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcRK4iwRJxWNNhmXlY9MCcutDtJhZlYhOmhh6anuBITsv1Yrj0gmOZe6pnF16NEL2ywwdal1Efg8NWLOnip8AMJIaHKaDu3HvQ17buMd5kiQTcMcTmYANhuc8A" class="card-img-top" alt="Spy x Family" />
+          <div class="card-body bg-dark text-light">
+            <h5 class="card-title">Redmi Note 14 5G</h5>
+            <span class="badge bg-warning text-dark">⭐ 4.9</span>
+<span class="badge bg-warning text-dark">₹23000</span>
+            <form action="/addtocartitems" method="POST">
+                <input type="hidden" name="username"  value="{{username}}">
+                <input type="hidden" name="item" value="Redmi Note 14 5G">
+                <input type="hidden" name="image" value="https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcRK4iwRJxWNNhmXlY9MCcutDtJhZlYhOmhh6anuBITsv1Yrj0gmOZe6pnF16NEL2ywwdal1Efg8NWLOnip8AMJIaHKaDu3HvQ17buMd5kiQTcMcTmYANhuc8A">
+                <input type="hidden" name="price" value="23000">
+              <button type="submit" class="btn btn-light btn-sm me-2" id ="addcart"><i class="bi bi-cart-plus"></i> Add to Cart</button><br>
+            </form>               <button onclick="pay('{{username}}','Redmi Note 14 5G',102,23000)" class="btn btn-warning btn-sm" id="buynow">Buy Now</button>
+          </div>
+      </div>
+
+      <div class="card mx-2 anime-card" style="min-width: 250px;">
+       
+        <img src="https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcQ18am58iW4S9Sx9US9RH_Fhjqmhlbt9Xhz1eAJ2lruySPVVTRdovzPCB7-ia6EKngG3CUicb2WV59jnKpGIdX1WE7PNGyeH1il1ZI9Xrk6a2DMuRLQGhTDnA" class="card-img-top" alt="Frieren" />
+        <div class="card-body bg-dark text-light">
+          <h5 class="card-title">Samsung Galaxy A35 5g</h5>
+          <span class="badge bg-warning text-dark">⭐ 4.6</span>
+<span class="badge bg-warning text-dark">₹21000</span>
+            <form action="/addtocartitems" method="POST">
+                <input type="hidden" name="username"  value="{{username}}">
+                <input type="hidden" name="item" value="Samsung Galaxy A35 5g">
+                <input type="hidden" name="image" value="https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcQ18am58iW4S9Sx9US9RH_Fhjqmhlbt9Xhz1eAJ2lruySPVVTRdovzPCB7-ia6EKngG3CUicb2WV59jnKpGIdX1WE7PNGyeH1il1ZI9Xrk6a2DMuRLQGhTDnA">
+                <input type="hidden" name="price" value="21000">
+              <button type="submit" class="btn btn-light btn-sm me-2" id ="addcart"><i class="bi bi-cart-plus"></i> Add to Cart</button><br>
+            </form>             <button onclick="pay('{{username}}','Samsung Galaxy A35 5g',103,21000)" class="btn btn-warning btn-sm" id="buynow">Buy Now</button>
+        </div>
+    </div>
+    <div class="card mx-2 anime-card" style="min-width: 250px;">
+       
+      <img src="https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcTri2iuv6q8oVr2Jwxvh0wLKVP4-9h1Oj8XByXyCkOJyuqBFLRh57dv8nGBtOAmyXThdchVSrbZ-D0wlfeFJIqeYqk6dnJ6i1hyaupjw1wUnrf3HLRgIuFGFg" class="card-img-top" alt="Frieren" />
+      <div class="card-body bg-dark text-light">
+        <h5 class="card-title">Samsung Galaxy A54 5g</h5>
+        <span class="badge bg-warning text-dark">⭐ 4.5</span>
+<span class="badge bg-warning text-dark">₹17000</span>
+            <form action="/addtocartitems" method="POST">
+                <input type="hidden" name="username"  value="{{username}}">
+                <input type="hidden" name="item" value="Samsung Galaxy A54 5g">
+                <input type="hidden" name="image" value="https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcTri2iuv6q8oVr2Jwxvh0wLKVP4-9h1Oj8XByXyCkOJyuqBFLRh57dv8nGBtOAmyXThdchVSrbZ-D0wlfeFJIqeYqk6dnJ6i1hyaupjw1wUnrf3HLRgIuFGFg">
+                <input type="hidden" name="price" value="17000">
+              <button type="submit" class="btn btn-light btn-sm me-2" id ="addcart"><i class="bi bi-cart-plus"></i> Add to Cart</button><br>
+            </form>           <button onclick="pay('{{username}}','Samsung Galaxy A54 5g',104,17000)" class="btn btn-warning btn-sm" id="buynow">Buy Now</button>
+      </div>
+  </div>
+      <!-- Card 5 -->
+      <div class="card mx-2 anime-card" style="min-width: 250px;">
+       
+          <img src="https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcQbJ-va-2Paelpd7ppKy7SgJVukCgUqzotEzpsy9V_HlvDvzxk-oFCxXScOTu2A9scUHJYcdmEP5W9zUiQ2LsDsT8ioq1YKyZvRXKOhJ0pgazmEvWUsvgyH" class="card-img-top" alt="Frieren" />
+          <div class="card-body bg-dark text-light">
+            <h5 class="card-title">Xiaomi Redmi Note 11 Pro Plus</h5>
+            <span class="badge bg-warning text-dark">⭐ 4.9</span>
+<span class="badge bg-warning text-dark">₹29000</span>
+            <form action="/addtocartitems" method="POST">
+                <input type="hidden" name="username"  value="{{username}}">
+                <input type="hidden" name="item" value="Xiaomi Redmi Note 11 Pro Plus">
+                <input type="hidden" name="image" value="https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcQbJ-va-2Paelpd7ppKy7SgJVukCgUqzotEzpsy9V_HlvDvzxk-oFCxXScOTu2A9scUHJYcdmEP5W9zUiQ2LsDsT8ioq1YKyZvRXKOhJ0pgazmEvWUsvgyH">
+                <input type="hidden" name="price" value="29000">
+              <button type="submit" class="btn btn-light btn-sm me-2" id ="addcart"><i class="bi bi-cart-plus"></i> Add to Cart</button><br>
+            </form>               <button onclick="pay('{{username}}','Xiaomi Redmi Note 11 Pro Plus',105,29000)" class="btn btn-warning btn-sm" id="buynow">Buy Now</button>
+          </div>
+      </div>
+
+      <!-- Add more cards like above... -->
+
+    </div>
+  </div>
+</section>
+<section class="py-5 bg-dark text-light" id="fantasy" style="background: linear-gradient(to right, #141e30,black,black); color: white;">
+  <div class="container">
+    <h2 class="text-center mb-4">Deals on headsets</h2>
+    <div class="d-flex flex-nowrap overflow-auto pb-3">
+      <!-- Card 5 -->
+       
+      <div class="card mx-2 anime-card" style="min-width: 250px;">
+        
+        <img src="https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcTsLkW6rwfQ1dDpf5DY5BhUJA6ouB1Wbud1RxKYB-Avt818vRR6Oek2UjiIgPjQs7KaVthVs1R6io5M0Uhko5a-3Qj4492dypgMGN86mGGa" height="400px" class="card-img-top" alt="Frieren" />
+        <div class="card-body bg-dark text-light">
+          <h5 class="card-title">ldas Dual-Mic AI Noise Cancelling Bluetooth Headset</h5>
+          <span class="badge bg-warning text-dark">⭐ 4.9</span>
+<span class="badge bg-warning text-dark">₹ 3000</span>
+            <form action="/addtocartitems" method="POST">
+                <input type="hidden" name="username"  value="{{username}}">
+                <input type="hidden" name="item" value="ldas Dual-Mic AI Noise Cancelling Bluetooth Headset">
+                <input type="hidden" name="image" value="https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcTsLkW6rwfQ1dDpf5DY5BhUJA6ouB1Wbud1RxKYB-Avt818vRR6Oek2UjiIgPjQs7KaVthVs1R6io5M0Uhko5a-3Qj4492dypgMGN86mGGa">
+                <input type="hidden" name="price" value="3000">
+              <button type="submit" class="btn btn-light btn-sm me-2" id ="addcart"><i class="bi bi-cart-plus"></i> Add to Cart</button><br>
+            </form>             <button onclick="pay('{{username}}','ldas Dual-Mic AI Noise Cancelling Bluetooth Headset',201,3000)" class="btn btn-warning btn-sm" id="buynow">Buy Now</button>
+        </div>
+      
+    </div>
+      <!-- Popular Anime 1 -->
+      <div class="card mx-2 anime-card" style="min-width: 250px;">
+        
+        <img src="https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcRZR0HOXW_PXnnOZhllv1aYmTQ5NWcs3rGkD63PUv5Sap4XEKIpBs2HYRQnazztEJugdI99PpsOzroMzA-per3HrZRQmnE8ramAkjmC40DM" height="350px" class="card-img-top" alt="Solo Leveling" />
+        <div class="card-body bg-dark text-light">
+          <h5 class="card-title">boAt Airdopes 800 TWS Earbuds</h5>
+          <span class="badge bg-warning text-dark">⭐ 4.6</span>
+<span class="badge bg-warning text-dark">₹ 1500</span>
+            <form action="/addtocartitems" method="POST">
+                <input type="hidden" name="username"  value="{{username}}">
+                <input type="hidden" name="item" value="boAt Airdopes 800 TWS Earbuds">
+                <input type="hidden" name="image" value="https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcRZR0HOXW_PXnnOZhllv1aYmTQ5NWcs3rGkD63PUv5Sap4XEKIpBs2HYRQnazztEJugdI99PpsOzroMzA-per3HrZRQmnE8ramAkjmC40DM">
+                <input type="hidden" name="price" value="1500">
+              <button type="submit" class="btn btn-light btn-sm me-2" id ="addcart"><i class="bi bi-cart-plus"></i> Add to Cart</button><br>
+            </form>             <button onclick="pay('{{username}}','boAt Airdopes 800 TWS Earbuds',202,1500)" class="btn btn-warning btn-sm" id="buynow">Buy Now</button>
+        </div>
+     
+    </div>
+
+    <!-- Card 2 -->
+    <div class="card mx-2 anime-card" style="min-width: 250px;">
+      
+        <img src="https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcTDjQ0dzOUnIzw1DFfc6_t5DrK2MadxM0n5g-yhXmcpyxL4VZI-iyEu5g-etcMvbWKzf-bZBl5iu_XOMoQ7j2zRpTEfW8cuq8A1NQeyRIra2swkMkgahtD8"height="400px" class="card-img-top" alt="Attack on Titan" />
+        <div class="card-body bg-dark text-light">
+          <h5 class="card-title">Hammer Arcade True Wireless Gaming Earbuds</h5>
+          <span class="badge bg-warning text-dark">⭐ 4.5</span>
+<span class="badge bg-warning text-dark">₹1500</span>
+            <form action="/addtocartitems" method="POST">
+                <input type="hidden" name="username"  value="{{username}}">
+                <input type="hidden" name="item" value="Hammer Arcade True Wireless Gaming Earbuds">
+                <input type="hidden" name="image" value="https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcTDjQ0dzOUnIzw1DFfc6_t5DrK2MadxM0n5g-yhXmcpyxL4VZI-iyEu5g-etcMvbWKzf-bZBl5iu_XOMoQ7j2zRpTEfW8cuq8A1NQeyRIra2swkMkgahtD8">
+                <input type="hidden" name="price" value="1500">
+              <button type="submit" class="btn btn-light btn-sm me-2" id ="addcart"><i class="bi bi-cart-plus"></i> Add to Cart</button><br>
+            </form>             <button onclick="pay('{{username}}','Hammer Arcade True Wireless Gaming Earbuds',203,1500)" class="btn btn-warning btn-sm" id="buynow">Buy Now</button>
+        </div>
+      
+    </div>
+    <div class="card mx-2 anime-card" style="min-width: 250px;">
+      
+        <img src="https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcSv2aJA2CTQdeojm6uuUBk8jWzMcuRhF32mbAE_OsTXHzL6ibcpzNjjzEg4jce6WzXnf21nzQiVnq7zafQzoWpXoicwb626BUFl8RoPSSdR" height="400px" class="card-img-top" alt="Tokyo Revengers" />
+        <div class="card-body bg-dark text-light">
+          <h5 class="card-title"> Noise Buds Vs102 Plus</h5>
+          <span class="badge bg-warning text-dark">⭐ 4.6</span>
+<span class="badge bg-warning text-dark">₹1200</span>
+            <form action="/addtocartitems" method="POST">
+                <input type="hidden" name="username"  value="{{username}}">
+                <input type="hidden" name="item" value="Noise Buds Vs102 Plus">
+                <input type="hidden" name="image" value="https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcSv2aJA2CTQdeojm6uuUBk8jWzMcuRhF32mbAE_OsTXHzL6ibcpzNjjzEg4jce6WzXnf21nzQiVnq7zafQzoWpXoicwb626BUFl8RoPSSdR">
+                <input type="hidden" name="price" value="1200">
+              <button type="submit" class="btn btn-light btn-sm me-2" id ="addcart"><i class="bi bi-cart-plus"></i> Add to Cart</button><br>
+            </form>             <button onclick="pay('{{username}}','Noise Buds Vs102 Plus',204,1200)" class="btn btn-warning btn-sm" id="buynow">Buy Now</button>
+        </div>
+    
+    </div>
+    <!-- Card 3 -->
+    
+<div class="card mx-2 anime-card" style="min-width: 250px;">
+  <img src="https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcTABIferLUf_n3VRZ1qF4VLJ5x0yYqTUsMR_X7G9a1JHYXY_gaTcNdrPrAv9RLMFvAlt4pLKU31H_czLocjwo62XV8_yIM2mm3ZggiQkE1KiI_3wcoPN-q1Mg" height="500px" class="card-img-top" alt="Spy x Family" />
+  <div class="card-body bg-dark text-light">
+    <h5 class="card-title">Apple AirPods Pro with MagSafe Case</h5>
+    <span class="badge bg-warning text-dark">⭐ 4.7</span>
+<span class="badge bg-warning text-dark">₹15000</span>
+            <form action="/addtocartitems" method="POST">
+                <input type="hidden" name="username"  value="{{username}}">
+                <input type="hidden" name="item" value="Apple AirPods Pro with MagSafe Case">
+                <input type="hidden" name="image" value="https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcTABIferLUf_n3VRZ1qF4VLJ5x0yYqTUsMR_X7G9a1JHYXY_gaTcNdrPrAv9RLMFvAlt4pLKU31H_czLocjwo62XV8_yIM2mm3ZggiQkE1KiI_3wcoPN-q1Mg">
+                <input type="hidden" name="price" value="15000">
+              <button type="submit" class="btn btn-light btn-sm me-2" id ="addcart"><i class="bi bi-cart-plus"></i> Add to Cart</button><br>
+            </form>       <button onclick="pay('{{username}}','Apple AirPods Pro with MagSafe Case',205,15000)" class="btn btn-warning btn-sm" id="buynow">Buy Now</button>
+  </div>
+</a>
+</div>
+    <!-- Card 4 -->
+    <div class="card mx-2 anime-card" style="min-width: 250px;">
+      
+        <img src="https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcSUHFzmgXJl_mRO8SiHKKOUSiXozPvLO9vSREt9WJebYMVVvUw2yyb0goCs0O7TI93uZJtxlRj9ncFihvAjFjN-0qtxkiMmL1C0OLhwAAA3" height="400px" class="card-img-top" alt="Spy x Family" />
+        <div class="card-body bg-dark text-light">
+          <h5 class="card-title">Noise Airwave Max 4 Wireless Headphone</h5>
+          <span class="badge bg-warning text-dark">⭐ 4.8</span>
+<span class="badge bg-warning text-dark">₹4500</span>
+            <form action="/addtocartitems" method="POST">
+                <input type="hidden" name="username"  value="{{username}}">
+                <input type="hidden" name="item" value="Noise Airwave Max 4 Wireless Headphone">
+                <input type="hidden" name="image" value="https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcSUHFzmgXJl_mRO8SiHKKOUSiXozPvLO9vSREt9WJebYMVVvUw2yyb0goCs0O7TI93uZJtxlRj9ncFihvAjFjN-0qtxkiMmL1C0OLhwAAA3">
+                <input type="hidden" name="price" value="4500">
+              <button type="submit" class="btn btn-light btn-sm me-2" id ="addcart"><i class="bi bi-cart-plus"></i> Add to Cart</button><br>
+            </form>             <button onclick="pay('{{username}}','Noise Airwave Max 4 Wireless Headphone',206,4500)" class="btn btn-warning btn-sm" id="buynow">Buy Now</button>
+        </div>
+      
+    </div>
+
+    <div class="card mx-2 anime-card" style="min-width: 250px;">
+      
+      <img src="https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcQY86XVDS2ednYkTZ-7DhanKDc_tCm7esv2Rg39iNhNw8w8OnXHNbgLEpF5ViD8TkYb23kUkmCGgwWrh3dUqoIDsFle6lklej6YQd-WOck" height="400px" class="card-img-top" alt="Spy x Family" />
+      <div class="card-body bg-dark text-light">
+        <h5 class="card-title">ASUS ROG Fusion II 300 Gaming Headset</h5>
+        <span class="badge bg-warning text-dark">⭐ 4.8</span>
+<span class="badge bg-warning text-dark">₹25000</span>
+            <form action="/addtocartitems" method="POST">
+                <input type="hidden" name="username"  value="{{username}}">
+                <input type="hidden" name="item" value="ASUS ROG Fusion II 300 Gaming Headset">
+                <input type="hidden" name="image" value="https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcQY86XVDS2ednYkTZ-7DhanKDc_tCm7esv2Rg39iNhNw8w8OnXHNbgLEpF5ViD8TkYb23kUkmCGgwWrh3dUqoIDsFle6lklej6YQd-WOck">
+                <input type="hidden" name="price" value="25000">
+              <button type="submit" class="btn btn-light btn-sm me-2" id ="addcart"><i class="bi bi-cart-plus"></i> Add to Cart</button><br>
+            </form>           <button onclick="pay('{{username}}','ASUS ROG Fusion II 300 Gaming Headset',207,25000)" class="btn btn-warning btn-sm" id="buynow">Buy Now</button>
+      </div>
+    
+  </div>
+
+
+  <div class="card mx-2 anime-card" style="min-width: 250px;">
+      
+    <img src="https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcQWCtT7FowHzn0BkBwRjN4TrLpCh0O7Cjx9LTVO5kHqoU4vvT_l86pFS19NWgIC99lYoE0tL6QdqYeP7URSalRD1QP2GzR9PHgf8i73X0Oe" height="400px" class="card-img-top" alt="Spy x Family" />
+    <div class="card-body bg-dark text-light">
+      <h5 class="card-title">Wings Phantom 850 Truly Wireless Earbuds
+      </h5>
+      <span class="badge bg-warning text-dark">⭐ 4.8</span>
+<span class="badge bg-warning text-dark">₹2500</span>
+            <form action="/addtocartitems" method="POST">
+                <input type="hidden" name="username"  value="{{username}}">
+                <input type="hidden" name="item" value="Wings Phantom 850 Truly Wireless Earbuds">
+                <input type="hidden" name="image" value="https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcQWCtT7FowHzn0BkBwRjN4TrLpCh0O7Cjx9LTVO5kHqoU4vvT_l86pFS19NWgIC99lYoE0tL6QdqYeP7URSalRD1QP2GzR9PHgf8i73X0Oe">
+                <input type="hidden" name="price" value="2500">
+              <button type="submit" class="btn btn-light btn-sm me-2" id ="addcart"><i class="bi bi-cart-plus"></i> Add to Cart</button><br>
+            </form>         <button onclick="pay('{{username}}','Wings Phantom 850 Truly Wireless Earbuds',208,2500)" class="btn btn-warning btn-sm" id="buynow">Buy Now</button>
+    </div>
+  
+</div>
+      <!-- Add more if needed -->
+
+    </div>
+  </div>
+</section>
+<section class="py-5 bg-dark text-light">
+  <div class="container" id="Popular">
+    <h2 class="text-center mb-4">Popular Laptops</h2>
+    <div class="d-flex flex-nowrap overflow-auto pb-3">
+
+```
+  <!-- Popular Anime 1 -->
+  
+  <div class="card bg-secondary text-light me-3" style="min-width: 400px;">
+    <img src="https://cdn.mos.cms.futurecdn.net/mpNGWNbmM5Y5pL4oqQ6QR6-1200-80.jpg.webp" class="card-img-top" alt="Naruto Shippuden" />
+    <div class="card-body">
+      <h5 class="card-title">Asus ROG Strix Scar 18</h5>
+      <span class="badge bg-warning text-dark">⭐ 9.3</span>
+<span class="badge bg-warning text-dark">₹150000</span>
+            <form action="/addtocartitems" method="POST">
+                <input type="hidden" name="username"  value="{{username}}">
+                <input type="hidden" name="item" value="Asus ROG Strix Scar 18">
+                <input type="hidden" name="image" value="https://cdn.mos.cms.futurecdn.net/mpNGWNbmM5Y5pL4oqQ6QR6-1200-80.jpg.webp">
+                <input type="hidden" name="price" value="150000">
+              <button type="submit" class="btn btn-light btn-sm me-2" id ="addcart"><i class="bi bi-cart-plus"></i> Add to Cart</button><br>
+            </form>         <button onclick="pay('{{username}}','Asus ROG Strix Scar 18',301,15000)" class="btn btn-warning btn-sm" id="buynow">Buy Now</button>
+    </div>
+  </div>
+  <div class="card bg-secondary text-light me-3" style="min-width: 400px;">
+    <img src="https://cdn.mos.cms.futurecdn.net/BU5PE3hmLwHRFnDyoMJb93-1200-80.jpeg.webp" class="card-img-top" alt="Naruto Shippuden" />
+    <div class="card-body">
+      <h5 class="card-title">Alienware M18</h5>
+      <span class="badge bg-warning text-dark">⭐ 9.5</span>
+<span class="badge bg-warning text-dark">250000</span>
+            <form action="/addtocartitems" method="POST">
+                <input type="hidden" name="username"  value="{{username}}">
+                <input type="hidden" name="item" value="Alienware M18">
+                <input type="hidden" name="image" value="https://cdn.mos.cms.futurecdn.net/BU5PE3hmLwHRFnDyoMJb93-1200-80.jpeg.webp">
+                <input type="hidden" name="price" value="250000">
+              <button type="submit" class="btn btn-light btn-sm me-2" id ="addcart"><i class="bi bi-cart-plus"></i> Add to Cart</button><br>
+            </form>         <button onclick="pay('{{username}}','Alienware M18',302,250000)" class="btn btn-warning btn-sm" id="buynow">Buy Now</button>
+    </div>
+  </div>
+
+  <!-- Popular Anime 2 -->
+  <div class="card bg-secondary text-light me-3" style="min-width: 400px;">
+    <img src="https://cdn.mos.cms.futurecdn.net/n79XMLu8NkCzCspsoWgLVB-1200-80.jpg.webp" class="card-img-top" alt="My Hero Academia" />
+    <div class="card-body">
+      <h5 class="card-title">Razer Blade 16 (2025)</h5>
+      <span class="badge bg-warning text-dark">⭐ 8.0</span>
+<span class="badge bg-warning text-dark">125000</span>
+            <form action="/addtocartitems" method="POST">
+                <input type="hidden" name="username"  value="{{username}}">
+                <input type="hidden" name="item" value="Razer Blade 16 (2025)">
+                <input type="hidden" name="image" value="https://cdn.mos.cms.futurecdn.net/n79XMLu8NkCzCspsoWgLVB-1200-80.jpg.webp">
+                <input type="hidden" name="price" value="125000">
+              <button type="submit" class="btn btn-light btn-sm me-2" id ="addcart"><i class="bi bi-cart-plus"></i> Add to Cart</button><br>
+            </form>         <button onclick="pay('{{username}}','Razer Blade 16 (2025)',303,125000)" class="btn btn-warning btn-sm" id="buynow">Buy Now</button>
+    </div>
+  </div>
+
+  <!-- Popular Anime 3 -->
+  <div class="card bg-secondary text-light me-3" style="min-width: 400px;">
+    <img src="https://cdn.mos.cms.futurecdn.net/hwaR62LaLXdTmGmqwkrAUc-1200-80.jpg.webp" class="card-img-top" alt="Demon Slayer" />
+    <div class="card-body">
+      <h5 class="card-title">Asus ROG Zephyrus G14</h5>
+      <span class="badge bg-warning text-dark">⭐ 8.6</span>
+<span class="badge bg-warning text-dark">150000</span>
+            <form action="/addtocartitems" method="POST">
+                <input type="hidden" name="username"  value="{{username}}">
+                <input type="hidden" name="item" value="Asus ROG Zephyrus G14">
+                <input type="hidden" name="image" value="https://cdn.mos.cms.futurecdn.net/hwaR62LaLXdTmGmqwkrAUc-1200-80.jpg.webp">
+                <input type="hidden" name="price" value="150000">
+              <button type="submit" class="btn btn-light btn-sm me-2" id ="addcart"><i class="bi bi-cart-plus"></i> Add to Cart</button><br>
+            </form>         <button onclick="pay('{{username}}','Asus ROG Zephyrus G14',304,150000)" class="btn btn-warning btn-sm" id="buynow">Buy Now</button>
+    </div>
+  </div>
+
+  <!-- Popular Anime 4 -->
+  <div class="card bg-secondary text-light me-3" style="min-width: 400px;">
+    <img src="https://tse4.mm.bing.net/th/id/OIP.gWRqVNVvHNI151cWxWmg9AHaGS?w=1620&h=1377&rs=1&pid=ImgDetMain" height="450px" class="card-img-top" alt="One Piece" />
+    <div class="card-body">
+      <h5 class="card-title">OMEN Transcend 2023 </h5>
+      <span class="badge bg-warning text-dark">⭐ 8.9</span>
+<span class="badge bg-warning text-dark">120000</span>
+            <form action="/addtocartitems" method="POST">
+                <input type="hidden" name="username"  value="{{username}}">
+                <input type="hidden" name="item" value="OMEN Transcend 2023">
+                <input type="hidden" name="image" value="https://tse4.mm.bing.net/th/id/OIP.gWRqVNVvHNI151cWxWmg9AHaGS?w=1620&h=1377&rs=1&pid=ImgDetMain">
+                <input type="hidden" name="price" value="120000">
+              <button type="submit" class="btn btn-light btn-sm me-2" id ="addcart"><i class="bi bi-cart-plus"></i> Add to Cart</button><br>
+            </form>         <button onclick="pay('{{username}}','OMEN Transcend 2023',305,120000)" class="btn btn-warning btn-sm" id="buynow">Buy Now</button>
+    </div>
+  </div>
+
+  <!-- Popular Anime 5 -->
+  <div class="card bg-secondary text-light me-3" style="min-width: 400px;">
+    <img src="data:image/jpeg;base64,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SGGSXXdFE5+vY0GxXY6KnazWDDKWI8DI0SO/EBfzVuz194t0jYxyjiaO4Zr2QcgpNgMUl/4V7G8TM9kYA6w51/JZcP2CdLA+o9biMTDb5GOWRzjYGzA8Ma/Rw1DiN+uhXXRgU8nzk8zurpntH4WkBSINkowbloJ5kXPidUHKG7EU4jicx8tTI4EyMMscHR7rNeImTkk66NJ3b1e4FsTCHh0tJTlmUi1qiU5uBL5XtFh9kunQYGxvBTYsPa3cAg0at2Dp6imhgtFHklhkkdHTMaZDGPa93KG5rm+htddAgsGgDgLbreS+thAWSyAvqIgIiICIiAiIgIiICIiAiIgLyWr0iDC+nB4KHPhrXcFZIg1mrwBrgdAR1i6o6nZgAEMzMHJp9nvYfZPgugFq8OhBQcpmwCSP3LdWS8Xk28f7ChVMczbfJ1Ummo6SBrb8wWMDl1uShaeCwfopn0UHJmUc791HH/iXvn/M4/BWdNhNeRYSthbyhia3zsF0yPDmD+iFnbTNHBBzmPY+WT52aaTmHSG3grKk2IiaPcHfd3xW8CML1lCDXKbZuNu4DuFlYRYRGP6KtEQRWUTRwCythAWVEHkNC+2X1EBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREH/2Q==" class="card-img-top" alt="Tokyo Ghoul" />
+    <div class="card-body">
+      <h5 class="card-title">Dell XPS 17</h5>
+      <span class="badge bg-warning text-dark">⭐ 7.9</span>
+<span class="badge bg-warning text-dark">75000</span>
+            <form action="/addtocartitems" method="POST">
+                <input type="hidden" name="username"  value="{{username}}">
+                <input type="hidden" name="item" value="Dell XPS 17">
+                <input type="hidden" name="image" value="data:image/jpeg;base64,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SGGSXXdFE5+vY0GxXY6KnazWDDKWI8DI0SO/EBfzVuz194t0jYxyjiaO4Zr2QcgpNgMUl/4V7G8TM9kYA6w51/JZcP2CdLA+o9biMTDb5GOWRzjYGzA8Ma/Rw1DiN+uhXXRgU8nzk8zurpntH4WkBSINkowbloJ5kXPidUHKG7EU4jicx8tTI4EyMMscHR7rNeImTkk66NJ3b1e4FsTCHh0tJTlmUi1qiU5uBL5XtFh9kunQYGxvBTYsPa3cAg0at2Dp6imhgtFHklhkkdHTMaZDGPa93KG5rm+htddAgsGgDgLbreS+thAWSyAvqIgIiICIiAiIgIiICIiAiIgLyWr0iDC+nB4KHPhrXcFZIg1mrwBrgdAR1i6o6nZgAEMzMHJp9nvYfZPgugFq8OhBQcpmwCSP3LdWS8Xk28f7ChVMczbfJ1Ummo6SBrb8wWMDl1uShaeCwfopn0UHJmUc791HH/iXvn/M4/BWdNhNeRYSthbyhia3zsF0yPDmD+iFnbTNHBBzmPY+WT52aaTmHSG3grKk2IiaPcHfd3xW8CML1lCDXKbZuNu4DuFlYRYRGP6KtEQRWUTRwCythAWVEHkNC+2X1EBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREH/2Q==">
+                <input type="hidden" name="price" value="75000">
+              <button type="submit" class="btn btn-light btn-sm me-2" id ="addcart"><i class="bi bi-cart-plus"></i> Add to Cart</button><br>
+            </form>         <button onclick="pay('{{username}}','Dell XPS 17',306,75000)" class="btn btn-warning btn-sm" id="buynow">Buy Now</button>
+    </div>
+  </div>
+  <div class="card bg-secondary text-light me-3" style="min-width: 400px;">
+    <img src="https://b2c-contenthub.com/wp-content/uploads/2024/09/Acer-nitro-v-16-5.jpg?quality=50&strip=all" height="350px" class="card-img-top" alt="Naruto Shippuden" />
+    <div class="card-body">
+      <h5 class="card-title">Acer Nitro V 16</h5>
+      <span class="badge bg-warning text-dark">⭐ 8.3</span>
+<span class="badge bg-warning text-dark">85000</span>
+            <form action="/addtocartitems" method="POST">
+                <input type="hidden" name="username"  value="{{username}}">
+                <input type="hidden" name="item" value="Acer Nitro V 16">
+                <input type="hidden" name="image" value="https://b2c-contenthub.com/wp-content/uploads/2024/09/Acer-nitro-v-16-5.jpg?quality=50&strip=all">
+                <input type="hidden" name="price" value="85000">
+              <button type="submit" class="btn btn-light btn-sm me-2" id ="addcart"><i class="bi bi-cart-plus"></i> Add to Cart</button><br>
+            </form>         <button onclick="pay('{{username}}','Acer Nitro V 16',307,85000)" class="btn btn-warning btn-sm" id="buynow">Buy Now</button>
+    </div>
+  </div>
+
+  <!-- Popular Anime 6 -->
+  <div class="card bg-secondary text-light me-3" style="min-width: 400px;">
+    <img src="https://m.media-amazon.com/images/S/aplus-media/vc/779be7f4-dbad-458a-bc30-f793cd214059.jpg" class="card-img-top" alt="Sword Art Online" />
+    <div class="card-body">
+      <h5 class="card-title">Hp Pavilion Notebook </h5>
+      <span class="badge bg-warning text-dark">⭐ 7.8</span>
+<span class="badge bg-warning text-dark">70000</span>
+            <form action="/addtocartitems" method="POST">
+                <input type="hidden" name="username"  value="{{username}}">
+                <input type="hidden" name="item" value="Hp Pavilion Notebook ">
+                <input type="hidden" name="image" value="https://m.media-amazon.com/images/S/aplus-media/vc/779be7f4-dbad-458a-bc30-f793cd214059.jpg">
+                <input type="hidden" name="price" value="70000">
+              <button type="submit" class="btn btn-light btn-sm me-2" id ="addcart"><i class="bi bi-cart-plus"></i> Add to Cart</button><br>
+            </form>         <button onclick="pay('{{username}}','Hp Pavilion Notebook',308,70000)" class="btn btn-warning btn-sm" id="buynow">Buy Now</button>
+    </div>
+  </div>
+
+  <!-- Add more if needed -->
+
+</div>
+```
+
+  </div>
+</section>
+
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+  function pay(username,productname, productid, price) {
+    var total = price;
+    var options = {
+      key: "rzp_test_DUJyH40OvVOLit",
+      amount: parseInt(total) * 100,
+      currency: "INR",
+      name: "ElectroVerse",
+      description: "Your one-stop destination for top electronics and laptop accessories. Discover the latest tech at unbeatable prices.",
+      handler: function (response) {
+        alert("Payment Success!");
+
+        // Create form and send to /success1
+        var form = document.createElement("form");
+        form.method = "POST";
+        form.action = "/success1";
+        form.innerHTML = `
+          <input type="hidden" name="username" value="${username}">
+          <input type="hidden" name="productname" value="${productname}">
+          <input type="hidden" name="productid" value="${productid}">
+          <input type="hidden" name="price" value="${price}">
+        `;
+        document.body.appendChild(form);
+        form.submit();
+      },
+      prefill: {
+        contact: "+91 9381554217"
+      },
+      theme: {
+        color: "black"
+      }
+    };
+
+    var rzp = new Razorpay(options);
+    rzp.on("payment.failed", function (response) {
+      alert("Payment Failed!");
+
+      // Create form and send to /failure
+      var form = document.createElement("form");
+      form.method = "POST";
+      form.action = "/failure";
+      form.innerHTML = `
+        <input type="hidden" name="username" value="${username}">
+                  <input type="hidden" name="productname" value="${productname}">
+
+        <input type="hidden" name="productid" value="${productid}">
+        <input type="hidden" name="price" value="${price}">
+      `;
+      document.body.appendChild(form);
+      form.submit();
+    });
+
+    rzp.open();
+  }
+</script>
+
+
+
+
+<!-- Footers -->
+<footer class="bg-dark text-light pt-5 pb-3">
+  <div class="container">
+    <div class="row">
+      <!-- About -->
+      <div class="col-md-4 mb-3">
+        <h5>About ElectroVerse</h5>
+        <p>Your one-stop destination for top electronics and laptop accessories. Discover the latest tech at unbeatable prices.</p>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="col-md-4 mb-3">
+        <h5>Quick Links</h5>
+        <ul class="list-unstyled">
+          <li><a href="/" class="text-decoration-none text-light">Home</a></li>
+          <li><a href="/accesories#laptops" class="text-decoration-none text-light">Laptops</a></li>
+          <li><a href="/accessories" class="text-decoration-none text-light">Accessories</a></li>
+          <li><a href="/contact" class="text-decoration-none text-light">Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- Follow Us -->
+      <div class="col-md-4 mb-3">
+        <h5>Follow Us</h5>
+        <a href="https://x.com/MVENKATAAKHIL" class="text-light me-3"><i class="bi bi-twitter"></i></a>
+        <a href="https://www.instagram.com/sungjinwoo7556/" class="text-light me-3"><i class="bi bi-instagram"></i></a>
+        <a href="https://www.linkedin.com/in/venkata-akhil-muthavarapu-12042424a/" class="text-light me-3"><i class="bi bi-linkedin"></i></a>
+        <br /><br />
+        <form>
+          <label for="newsletter" class="form-label">Subscribe for Updates</label>
+          <div class="input-group">
+            <input type="email" class="form-control" placeholder="Email address" id="newsletter" />
+            <button class="btn btn-primary" type="submit">Subscribe</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <hr class="bg-light" />
+    <div class="text-center">
+      <p class="mb-0">© 2025 ElectroVerse. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
