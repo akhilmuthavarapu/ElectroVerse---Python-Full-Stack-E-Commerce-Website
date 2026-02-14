@@ -19,7 +19,7 @@ def otp(receiver):
     server = smtplib.SMTP("smtp.gmail.com",587)
     server.starttls()
 
-    server.login("akhilmuthavarapu1@gmail.com","bbgu elqr qynh flib")
+    server.login("akhilmuthavarapu1@gmail.com","YOUR_PASSWORD")
     server.send_message(msg)
     server.quit()
     return otp
@@ -29,4 +29,5 @@ def otp(receiver):
 
 
 #bbgu elqr qynh flib 
+
 
